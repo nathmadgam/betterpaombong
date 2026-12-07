@@ -1,0 +1,11 @@
+# Ordinances and Complaints Category Pages
+# This file contains all the pages/services available under the Ordinances and Complaints category
+
+pages:
+  - name: 'Get a copy of an ordinance or resolution'
+    slug: 'get-a-copy-of-an-ordinance-or-resolution'
+    description: 'How to get a free plain or certified true copy of a municipal ordinance or resolution from the Sangguniang Bayan.'
+
+  - name: 'File a complaint against a barangay official'
+    slug: 'file-a-complaint-against-a-barangay-official'
+    description: 'What you need and what happens when you file an administrative complaint against an elected barangay official with the Sangguniang Bayan.'

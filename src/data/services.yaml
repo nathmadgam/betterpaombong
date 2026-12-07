@@ -25,7 +25,7 @@ categories:
   # Taxes and Clearances
   - category: 'Taxes and Clearances'
     slug: 'taxes-clearances'
-    description: "How to get a cedula or a Mayor's clearance, and how to pay real property tax (amilyar) and get a tax clearance."
+    description: "How to get a cedula or a Mayor's clearance, pay real property tax (amilyar), and get or transfer a property's tax declaration."
     icon: 'Receipt'
 
   # Civil Registry
@@ -33,6 +33,12 @@ categories:
     slug: 'civil-registry'
     description: 'How to register a birth, marriage or death, apply for a marriage license, get copies of your certificates and correct a record.'
     icon: 'FileBadge'
+
+  # Ordinances and Complaints
+  - category: 'Ordinances and Complaints'
+    slug: 'ordinances-complaints'
+    description: 'How to get a copy of a municipal ordinance or resolution, and how to file a complaint against a barangay official.'
+    icon: 'Landmark'
 
   # Social Welfare Services
   - category: 'Social Welfare'

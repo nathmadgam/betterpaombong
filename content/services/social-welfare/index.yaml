@@ -17,3 +17,7 @@ pages:
   - name: 'Get family and community welfare support'
     slug: 'get-family-and-community-welfare-support'
     description: 'Access family and community welfare support services from your local government.'
+
+  - name: 'Register a youth organization'
+    slug: 'register-a-youth-organization'
+    description: 'How youth and youth-serving organizations register with the Youth Organization Registration Program (YORP) through the Local Youth Development Office.'

@@ -13,3 +13,19 @@ pages:
   - name: "Get a Mayor's clearance"
     slug: 'get-a-mayors-clearance'
     description: "The requirements, the fee and the steps for a Mayor's clearance, and where the fee is paid."
+
+  - name: 'Get a copy of a tax declaration'
+    slug: 'get-a-copy-of-a-tax-declaration'
+    description: "How to get a simple or certified true copy of a property's tax declaration from the Municipal Assessor's office, and the fee."
+
+  - name: 'Transfer a tax declaration to a new owner'
+    slug: 'transfer-a-tax-declaration-to-a-new-owner'
+    description: 'The papers and steps to put a tax declaration in your name after you buy, receive or inherit a property.'
+
+  - name: 'Declare, reclassify, subdivide or cancel a real property'
+    slug: 'declare-reclassify-subdivide-or-cancel-a-real-property'
+    description: "How to declare a property for the first time, change its recorded use, divide or combine it, or cancel its declaration at the Assessor's office."
+
+  - name: 'Get a property certification or a copy of the tax map'
+    slug: 'get-a-property-certification-or-a-tax-map-copy'
+    description: "How to get a certification of improvement, property holdings or no property, or a certified copy of the tax map, from the Assessor's office."

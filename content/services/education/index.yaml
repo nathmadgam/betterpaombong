@@ -21,3 +21,7 @@ pages:
   - name: 'Learn about supplementary activities for schools in your area'
     slug: 'learn-about-supplementary-activities-for-schools-in-your-area'
     description: 'Information about supplementary educational activities and programs available for schools in your area.'
+
+  - name: 'Do an internship or work immersion at the municipal hall'
+    slug: 'do-an-internship-or-work-immersion-at-the-municipal-hall'
+    description: 'How college and university students apply for on-the-job training or work immersion with the municipal government and get a certificate of completion.'

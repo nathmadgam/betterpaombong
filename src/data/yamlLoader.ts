@@ -44,6 +44,7 @@ import educationIndex from '../../content/services/education/index.yaml?raw';
 import businessIndex from '../../content/services/business/index.yaml?raw';
 import taxesClearancesIndex from '../../content/services/taxes-clearances/index.yaml?raw';
 import civilRegistryIndex from '../../content/services/civil-registry/index.yaml?raw';
+import ordinancesComplaintsIndex from '../../content/services/ordinances-complaints/index.yaml?raw';
 import socialWelfareIndex from '../../content/services/social-welfare/index.yaml?raw';
 import agricultureFisheriesIndex from '../../content/services/agriculture-fisheries/index.yaml?raw';
 import infrastructurePublicWorksIndex from '../../content/services/infrastructure-public-works/index.yaml?raw';
@@ -61,6 +62,7 @@ const categoryIndexMap: { [key: string]: string } = {
   business: businessIndex,
   'taxes-clearances': taxesClearancesIndex,
   'civil-registry': civilRegistryIndex,
+  'ordinances-complaints': ordinancesComplaintsIndex,
   'social-welfare': socialWelfareIndex,
   'agriculture-fisheries': agricultureFisheriesIndex,
   'infrastructure-public-works': infrastructurePublicWorksIndex,
