@@ -8,16 +8,17 @@ Government health centers and barangay health stations in Paombong, plus the pri
 
 - **National emergency hotline:** 911
 - **Municipal Disaster Risk Reduction and Management Office:** (044) 761-3199
+- **Rural health unit ambulance hotline:** 0939-402-7467
 
 ## Rural health units and health centers
 
 These are government health centers. The Municipal Health Officer, Jose Mari A. De Jesus, MD, holds office at Rural Health Unit I.
 
-| Facility | Location | Telephone |
-| --- | --- | --- |
-| Paombong Rural Health Unit I | Poblacion | (044) 760-4041 |
+| Facility                      | Location                    | Telephone      |
+| ----------------------------- | --------------------------- | -------------- |
+| Paombong Rural Health Unit I  | Poblacion                   | (044) 760-4041 |
 | Paombong Rural Health Unit II | Pinagtulayan, San Isidro II | (044) 764-6101 |
-| Paombong Super Health Center | Hangga, San Isidro II | Not listed |
+| Paombong Super Health Center  | Hangga, San Isidro II       | 0918-352-5076  |
 
 ## Barangay health stations
 
@@ -40,12 +41,12 @@ Poblacion and San Isidro II have none in the registry. The rural health units ar
 
 ## Where to give birth
 
-| Facility | Run by | Location |
-| --- | --- | --- |
-| Paombong Birthing Station | Municipal government | Poblacion |
-| Rachelle Birthing Clinic | Private | San Isidro II |
-| Sacdalan-Ramajo Lying In Clinic | Private | Santo Niño |
-| San Pascual Baylon Maternity and General Hospital | Private | Provincial Road, Santo Niño |
+| Facility                                          | Run by               | Location                    |
+| ------------------------------------------------- | -------------------- | --------------------------- |
+| Paombong Birthing Station                         | Municipal government | Poblacion                   |
+| Rachelle Birthing Clinic                          | Private              | San Isidro II               |
+| Sacdalan-Ramajo Lying In Clinic                   | Private              | Santo Niño                  |
+| San Pascual Baylon Maternity and General Hospital | Private              | Provincial Road, Santo Niño |
 
 ## Hospital, dialysis and laboratory
 
@@ -57,4 +58,4 @@ The registry lists one hospital in Paombong, and it is private. It lists no gove
 
 ---
 
-_Sources: [Department of Health, National Health Facility Registry](https://nhfr.doh.gov.ph/), list of active facilities in Paombong downloaded on 23 November 2026. Private facilities are shown only if the registry marks them as licensed. The numbers of the Municipal Health Office and the disaster office are from the [Municipality of Paombong, Contact Us page](https://paombong.gov.ph/contact-us/). The 911 hotline is from the [BetterGov.ph hotlines list](https://bettergov.ph/philippines/hotlines). Spotted an error? [Open an issue](https://github.com/nathmadgam/betterpaombong/issues)._
+_Sources: [Department of Health, National Health Facility Registry](https://nhfr.doh.gov.ph/), list of active facilities in Paombong downloaded on 23 November 2026. Private facilities are shown only if the registry marks them as licensed. The numbers of the Municipal Health Office and the disaster office are from the [Municipality of Paombong, Contact Us page](https://paombong.gov.ph/contact-us/). The Super Health Center's number and the ambulance hotline are from the [Municipality of Paombong, Municipal Health Office page](https://paombong.gov.ph/departments/municipal-health-office/), read on 16 December 2026. The 911 hotline is from the [BetterGov.ph hotlines list](https://bettergov.ph/philippines/hotlines). Spotted an error? [Open an issue](https://github.com/nathmadgam/betterpaombong/issues)._

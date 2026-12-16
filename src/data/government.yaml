@@ -12,12 +12,6 @@ categories:
         slug: 'executive'
       - name: 'Legislative Department'
         slug: 'legislative'
-      - name: 'Department of Education'
-        slug: 'department-of-education'
-      - name: 'Department of Health'
-        slug: 'department-of-health'
-      - name: 'Department of Transportation'
-        slug: 'department-of-transportation'
 
   # These sections have no content yet, so they are hidden. To show one,
   # remove the '#' from its lines and add content/government/<slug>/index.yaml

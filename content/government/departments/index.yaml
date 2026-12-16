@@ -2,12 +2,21 @@
 # This file contains all the pages/governments available under the Department
 
 pages:
+  - name: 'Paombong at a Glance'
+    slug: 'paombong-at-a-glance'
+    description: 'Location, land area, population by barangay, products, schools, health facilities, heritage sites and past mayors.'
   - name: 'Executive'
     slug: 'executive'
     description: 'The Mayor and Vice Mayor of Paombong for the 2025 to 2028 term, and how to contact the Office of the Mayor.'
   - name: 'Legislative'
     slug: 'legislative'
     description: 'The Sangguniang Bayan (Municipal Council) of Paombong for the 2025 to 2028 term, presided over by the Vice Mayor.'
+  - name: 'Sangguniang Bayan Committees'
+    slug: 'sangguniang-bayan-committees'
+    description: 'The 26 council committees and the councilors who chair them, from health and education to peace and order.'
   - name: 'Municipal Offices'
     slug: 'municipal-offices'
-    description: 'Who heads each municipal office, where to find it, and the number to call.'
+    description: 'Who heads each municipal office, where to find it, the number to call and the email to write to.'
+  - name: 'Barangays'
+    slug: 'barangays'
+    description: 'The 14 barangays of Paombong and their barangay captains, kagawad and Sangguniang Kabataan officials.'

@@ -10,6 +10,16 @@ Where to ask about livelihood and skills training, and how the employment office
 
 The office's [Citizen's Charter](https://paombong.gov.ph/wp-content/uploads/2026/04/CITIZENCHARTER_PESO_2025_final.pdf) names skills development and training, and livelihood and emergency employment programs such as TUPAD, among its functions. It gives no requirements or steps for them, so please ask the office.
 
+## Livelihood and training programs
+
+The PESO's page on the municipality's website describes these programs. It gives no requirements or application steps for them, so ask the office how to join.
+
+- **Community-based skills training:** Livelihood and vocational training with TESDA, the Department of Trade and Industry (DTI) and other agencies, in trades such as food processing, welding, handicrafts and tailoring.
+- **PESO Employment Readiness Seminar:** Guidance on resume writing, job interviews, workplace ethics and job applications, especially for new graduates.
+- **TUPAD:** Short-term emergency work from the Department of Labor and Employment (DOLE) for displaced, underemployed and seasonal workers. The work is on community projects such as street cleaning, clearing canals, tree planting and cleaning public schools. It lasts 10 to 30 days and pays Php 570 a day.
+- **DOLE Integrated Livelihood Program (Kabuhayan):** Starter kits for individual livelihoods such as a sari-sari store, welding or food vending, Negosyo sa Kariton carts for ambulant vendors, and grants for organized associations or cooperatives. It is for self-employed people who are poor or vulnerable, displaced workers, overseas Filipino workers (OFWs), youth, PWDs and informal sector workers.
+- **Help for returning OFWs:** Counseling and documentation help, financial literacy and business training, livelihood assistance and job referrals for returning OFWs and their families.
+
 ## Job referral (employment facilitation)
 
 The PESO gives Paombong residents access to jobs through job matching, referrals and placement with local and national employers.
@@ -58,4 +68,4 @@ The program gives young workers work experience in the projects and programs of 
 
 ---
 
-_Sources: [Municipality of Paombong, Contact Us page](https://paombong.gov.ph/contact-us/), [Citizen's Charter of the Public Employment Service Office](https://paombong.gov.ph/wp-content/uploads/2026/04/CITIZENCHARTER_PESO_2025_final.pdf). The requirements, fees and steps on this page are from the Citizen's Charter as posted on the municipality's website and read on 24 November 2026. They can change, so please confirm with the office before you go. Spotted an error? [Open an issue](https://github.com/nathmadgam/betterpaombong/issues)._
+_Sources: [Municipality of Paombong, Contact Us page](https://paombong.gov.ph/contact-us/), [Citizen's Charter of the Public Employment Service Office](https://paombong.gov.ph/wp-content/uploads/2026/04/CITIZENCHARTER_PESO_2025_final.pdf), [Municipality of Paombong, Public Employment Service Office page](https://paombong.gov.ph/departments/public-employment-service-office/). The requirements, fees and steps on this page are from the Citizen's Charter as posted on the municipality's website and read on 24 November 2026. They can change, so please confirm with the office before you go. The office's page was read on 16 December 2026. Spotted an error? [Open an issue](https://github.com/nathmadgam/betterpaombong/issues)._

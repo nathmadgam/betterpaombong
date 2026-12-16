@@ -3,10 +3,12 @@
 #
 layout: grid
 title: 'Sangguniang Bayan of Paombong'
-description: 'Members of the Sangguniang Bayan (Municipal Council) for the 2025 to 2028 term.'
+description: 'Members of the Sangguniang Bayan (Municipal Council) for the 2025 to 2028 term, including its two ex officio members.'
 sources:
   - label: 'Provincial Government of Bulacan, Paombong page'
     url: 'https://bulacan.gov.ph/cities-and-municipalities/paombong/'
+  - label: 'Municipality of Paombong, Sangguniang Bayan page'
+    url: 'https://paombong.gov.ph/sangguniang-bayan/'
 pages:
   - name: 'Alfredo B. Castro, Jr.'
     description: 'Vice Mayor and Presiding Officer'
@@ -26,3 +28,7 @@ pages:
     description: 'Councilor'
   - name: 'Zoilo G. Estrella'
     description: 'Councilor'
+  - name: 'Marcelino D. Marcos Jr.'
+    description: 'Ex officio member, President of the Association of Barangay Captains'
+  - name: 'Louie Marvin V. Tomacruz'
+    description: 'Ex officio member, President of the Sangguniang Kabataan Federation'

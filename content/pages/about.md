@@ -13,8 +13,9 @@ Better Paombong is not run by, funded by or endorsed by the Municipality of Paom
 
 ## What you can find here
 
-- **Officials:** the Mayor, the Vice Mayor and the Sangguniang Bayan for the 2025 to 2028 term.
-- **Offices:** who heads each municipal office, where it is and the number to call.
+- **Officials:** the Mayor, the Vice Mayor and the Sangguniang Bayan for the 2025 to 2028 term, the council's committees, and the officials of all 14 barangays.
+- **Offices:** who heads each municipal office, where it is, the number to call and the email to write to.
+- **The town:** population by barangay, land area, products, schools, health facilities and past mayors, in [Paombong at a glance](government/departments/paombong-at-a-glance).
 - **Services:** which office to go to for health care, schools, permits and other municipal services.
 
 Many service pages are still short. They name the office to ask and link to the municipality's own documents. Volunteers add details over time.
