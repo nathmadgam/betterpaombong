@@ -20,6 +20,9 @@
  *
  * Pages the app builds itself, such as /sitemap, are listed in APP_ROUTES.
  *
+ * Each copy gets its own title, description and canonical address, because
+ * link previews (Facebook, Messenger) read the HTML without running the app.
+ *
  * An address the site links to but has nothing to show for (a category with no
  * pages, a listed page with no content file) gets no HTML file. It keeps
  * answering 404, which is the honest answer, and is reported at the end.
@@ -58,17 +61,110 @@ const PAGES_DIR = 'content/pages';
 const SAFE_SLUG = /^[a-z0-9][a-z0-9-]*$/;
 
 const exists = (...parts) => existsSync(join(ROOT, ...parts));
+const SITE_URL = (process.env.SITE_URL || 'https://betterpaombong.org').replace(
+  /\/$/,
+  ''
+);
+const SITE_NAME = 'Better Paombong';
+
+const readText = file =>
+  readFileSync(join(ROOT, file), 'utf8').replace(/\r\n/g, '\n');
 const readYaml = file => yaml.load(readFileSync(join(ROOT, file), 'utf8'));
+
+/** The title and first paragraph of a markdown page, as plain text. */
+function readMarkdownMeta(file) {
+  const match = readText(file).match(
+    /^\s*#\s+(.+)\n+(?:(?!#|\||[-*+]\s|\d+\.\s|```|---)([\s\S]+?)(?:\n{2,}|\n?$))?/
+  );
+  const plain = text =>
+    text
+      ?.replace(/^>\s?/gm, '')
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/(\*\*|__|`)/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  return { title: plain(match?.[1]), description: plain(match?.[2]) };
+}
+
+/** Cuts a description where search results do, at a whole word. */
+function shorten(text, max = 160) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,.;:]+$/, '')}…`;
+}
+
+const escapeHtml = text =>
+  text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+/** The built page with one address's own title, description and canonical. */
+function renderPage(template, route, { title, description } = {}) {
+  const tag = (name, attrs) => `<${name} data-static ${attrs} />`;
+  const url = escapeHtml(`${SITE_URL}${route}`);
+  let page = template;
+  if (title) {
+    title = escapeHtml(
+      title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`
+    );
+    page = page.replace(
+      /<title>[\s\S]*?<\/title>/,
+      () => `<title>${title}</title>`
+    );
+  } else {
+    title = template.match(/<title>([\s\S]*?)<\/title>/)[1].trim();
+  }
+  const descriptionTag = /<meta[^>]*\sname="description"[^>]*>/;
+  if (description) {
+    description = escapeHtml(shorten(description));
+    page = page.replace(descriptionTag, () =>
+      tag('meta', `name="description" content="${description}"`)
+    );
+  } else {
+    description = template
+      .match(descriptionTag)[0]
+      .match(/content="([^"]*)"/)[1];
+  }
+  const extra = [
+    tag('link', `rel="canonical" href="${url}"`),
+    tag('meta', `property="og:type" content="website"`),
+    tag('meta', `property="og:url" content="${url}"`),
+    tag('meta', `property="og:title" content="${title}"`),
+    tag('meta', `property="og:description" content="${description}"`),
+    tag('meta', `property="twitter:card" content="summary_large_image"`),
+  ];
+  return page.replace('</head>', () => `  ${extra.join('\n    ')}\n  </head>`);
+}
 
 /** Sorts every address the content files link to into pages and dead ends. */
 function collectRoutes() {
   const routes = [...APP_ROUTES];
   const empty = [];
+  const meta = {
+    '/sitemap': {
+      title: 'Sitemap',
+      description: 'Every page on Better Paombong, grouped by section.',
+    },
+    '/services': {
+      title: 'Services',
+      description:
+        'All services provided by the Paombong government. Find what you need for citizenship, business, education, and more.',
+    },
+    '/government': {
+      title: 'Government',
+      description: 'Officials and offices of the local government of Paombong.',
+    },
+  };
 
   if (exists(PAGES_DIR)) {
     for (const file of readdirSync(join(ROOT, PAGES_DIR)).sort()) {
       const slug = file.replace(/\.md$/, '');
-      if (file.endsWith('.md') && SAFE_SLUG.test(slug)) routes.push(`/${slug}`);
+      if (file.endsWith('.md') && SAFE_SLUG.test(slug)) {
+        routes.push(`/${slug}`);
+        meta[`/${slug}`] = readMarkdownMeta(`${PAGES_DIR}/${file}`);
+      }
     }
   }
 
@@ -76,7 +172,7 @@ function collectRoutes() {
     routes.push(`/${section.path}`);
 
     const categories = readYaml(section.categoriesFile)?.categories ?? [];
-    for (const { slug } of categories) {
+    for (const { slug, category, description } of categories) {
       const categoryRoute = `/${section.path}/${slug}`;
       const categoryDir = `content/${section.path}/${slug}`;
       const hasIndex =
@@ -90,18 +186,31 @@ function collectRoutes() {
         continue;
       }
       routes.push(categoryRoute);
+      meta[categoryRoute] = { title: category, description };
 
       for (const page of pages) {
-        const hasContent =
-          SAFE_SLUG.test(page.slug) &&
-          (exists(categoryDir, `${page.slug}.md`) ||
-            exists(categoryDir, page.slug, 'index.yaml'));
-        (hasContent ? routes : empty).push(`${categoryRoute}/${page.slug}`);
+        const route = `${categoryRoute}/${page.slug}`;
+        const safe = SAFE_SLUG.test(page.slug);
+        const markdown = `${categoryDir}/${page.slug}.md`;
+        const listing = `${categoryDir}/${page.slug}/index.yaml`;
+        let found;
+        if (safe && exists(markdown)) found = readMarkdownMeta(markdown);
+        else if (safe && exists(listing)) found = readYaml(listing);
+
+        if (!found) {
+          empty.push(route);
+          continue;
+        }
+        routes.push(route);
+        meta[route] = {
+          title: found.title || page.name,
+          description: found.description || page.description,
+        };
       }
     }
   }
 
-  return { routes, empty };
+  return { routes, empty, meta };
 }
 
 const indexFile = join(DIST, 'index.html');
@@ -109,24 +218,57 @@ if (!existsSync(indexFile)) {
   console.error('dist/index.html is missing. Run the build first.');
   process.exit(1);
 }
-const html = readFileSync(indexFile);
+const html = readFileSync(indexFile, 'utf8');
+if (html.includes('rel="canonical"')) {
+  console.error('The route pages are already written. Run the build first.');
+  process.exit(1);
+}
 
-const { routes, empty } = collectRoutes();
+const { routes, empty, meta } = collectRoutes();
 let written = 0;
 
 for (const route of routes) {
   const file = join(DIST, `${route}.html`);
   // Leave a real file of the same name alone, such as one from public/
-  if (existsSync(file) && !readFileSync(file).equals(html)) {
+  if (existsSync(file)) {
     console.warn(`Skipped ${route}: dist${route}.html already exists`);
     continue;
   }
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, html);
+  writeFileSync(file, renderPage(html, route, meta[route]));
   written++;
 }
 
+writeFileSync(indexFile, renderPage(html, '/'));
+
 console.log(`Wrote ${written} route pages to dist/`);
+
+// The sitemap and robots.txt list the same pages, so search engines find every
+// page without following links
+const today = new Date().toISOString().slice(0, 10);
+const urls = ['/', ...routes]
+  .map(
+    route =>
+      `  <url><loc>${SITE_URL}${route}</loc><lastmod>${today}</lastmod></url>`
+  )
+  .join('\n');
+writeFileSync(
+  join(DIST, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`
+);
+writeFileSync(
+  join(DIST, 'robots.txt'),
+  `User-agent: *
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`
+);
+console.log(`Wrote sitemap.xml with ${routes.length + 1} addresses`);
 if (empty.length > 0) {
   console.log(
     `${empty.length} linked addresses have no content yet and still answer 404:`

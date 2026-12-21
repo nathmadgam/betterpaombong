@@ -6,10 +6,7 @@ import SEO from '../components/SEO';
 const Home: React.FC = () => {
   return (
     <>
-      <SEO
-        title="Home"
-        keywords="government, local government, services, public services, civic services"
-      />
+      <SEO keywords="government, local government, services, public services, civic services" />
       <main className="flex-grow">
         <Hero />
         <ServicesSection />

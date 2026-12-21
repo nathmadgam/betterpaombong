@@ -1,4 +1,12 @@
+import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+
+/** Search results show about 160 characters, so cut there at a whole word. */
+function shorten(text: string, max = 160) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,.;:]+$/, '')}…`;
+}
 
 interface SEOProps {
   title?: string;
@@ -17,10 +25,13 @@ export default function SEO({
   image,
   url,
   type = 'website',
-  siteName = import.meta.env.VITE_GOVERNMENT_NAME || 'Local Government Website',
+  siteName = import.meta.env.VITE_SITE_NAME ||
+    import.meta.env.VITE_GOVERNMENT_NAME ||
+    'Local Government Website',
 }: SEOProps) {
   // This is a community-run portal, so the fallbacks must not call it official
-  const defaultTitle = `${siteName} - Community-run Portal`;
+  const defaultTitle =
+    import.meta.env.VITE_SITE_TITLE || `${siteName} - Community-run Portal`;
   const defaultDescription =
     import.meta.env.VITE_SITE_DESCRIPTION ||
     `Community-run portal for ${siteName}. Find local government services, information, and resources.`;
@@ -28,13 +39,32 @@ export default function SEO({
     import.meta.env.VITE_SITE_KEYWORDS ||
     'government, local government, services, public services, civic services';
 
-  const fullTitle = title ? `${title} | ${siteName}` : defaultTitle;
-  const fullDescription = description || defaultDescription;
+  const fullTitle = !title
+    ? defaultTitle
+    : title.includes(siteName)
+      ? title
+      : `${title} | ${siteName}`;
+  const fullDescription = shorten(description || defaultDescription);
   const fullKeywords = keywords || defaultKeywords;
-  const fullUrl = url || import.meta.env.VITE_WEBSITE_URL || '';
+  // Each page names its own address, so search engines do not fold every
+  // page into the home page
+  const siteUrl = (import.meta.env.VITE_WEBSITE_URL || '').replace(/\/$/, '');
+  const path =
+    typeof window === 'undefined'
+      ? '/'
+      : window.location.pathname.replace(/\/+$/, '') || '/';
+  const fullUrl = url || `${siteUrl}${path === '/' ? '/' : path}`;
   const fullImage =
-    image || import.meta.env.VITE_OG_IMAGE_URL || `${fullUrl}/og-image.jpg`;
+    image || import.meta.env.VITE_OG_IMAGE_URL || `${siteUrl}/og-image.png`;
   const twitterHandle = import.meta.env.VITE_TWITTER_HANDLE || '';
+
+  // The HTML file carries its own copy of these tags for link previews, which
+  // do not run the app. Drop that copy so the page has one of each.
+  useEffect(() => {
+    document.head
+      .querySelectorAll('[data-static]')
+      .forEach(element => element.remove());
+  }, []);
 
   return (
     <Helmet>

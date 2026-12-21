@@ -106,7 +106,7 @@ colors: {
 - Update `public/favicon.ico` with your government's favicon
 - Add your government's images to `public/images/`
 - Create a custom Open Graph image (`public/og-image.jpg`) for social media sharing
-- Use `public/og-image-template.html` as a starting point for your OG image
+- Replace `public/og-image.png` (1200x630) with your own OG image
 
 ### 2. Content Configuration
 
