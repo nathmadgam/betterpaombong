@@ -5,7 +5,7 @@ import { cn } from '../../lib/utils';
 // and emergencies. Ordinary errors (e.g. a missing page) use `info`.
 const variants = {
   info: {
-    box: 'border-ed-navy bg-ed-paper-2',
+    box: 'border-ed-rule-strong bg-ed-paper-2',
     icon: 'text-ed-navy',
     Icon: Info,
   },
@@ -31,7 +31,7 @@ export default function Notice({
   return (
     <div
       role={variant === 'urgent' ? 'alert' : 'status'}
-      className={cn('flex gap-3 border-l-4 p-5', box, className)}
+      className={cn('flex gap-3 border p-5', box, className)}
     >
       <Icon className={cn('mt-0.5 h-5 w-5 shrink-0', icon)} aria-hidden />
       <div>

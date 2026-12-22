@@ -1,0 +1,6 @@
+/** Lower case, with accents removed, so "santo nino" finds Santo Niño. */
+export const normalize = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();

@@ -18,7 +18,7 @@
  *   content/<section>/<category>/<slug>/index.yaml      a page that is a listing
  *   content/pages/<slug>.md                             a standalone page, /<slug>
  *
- * Pages the app builds itself, such as /sitemap, are listed in APP_ROUTES.
+ * Pages the app builds itself, such as /about, are listed in APP_PAGES.
  *
  * Each copy gets its own title, description and canonical address, because
  * link previews (Facebook, Messenger) read the HTML without running the app.
@@ -51,10 +51,31 @@ const SECTIONS = [
   { path: 'government', categoriesFile: 'src/data/government.yaml' },
 ];
 
-// Pages with their own component in src/App.tsx
-const APP_ROUTES = ['/sitemap'];
+// Pages with their own component in src/App.tsx, and the title and description
+// each one shows in search results and link previews
+const APP_PAGES = {
+  '/about': {
+    title: 'About Better Paombong',
+    description:
+      'Better Paombong is a volunteer-run guide to the municipal government of Paombong, Bulacan: its services, offices, officials and public records.',
+  },
+  '/hotlines': {
+    title: 'Hotlines',
+    description:
+      'Emergency, rescue, ambulance, hospital and health center numbers for Paombong, Bulacan. Tap a number to call.',
+  },
+  '/public-works': {
+    title: 'Public works in Paombong',
+    description:
+      'What the national government builds in Paombong, Bulacan, from roads to flood control and schools, with the cost, contractor and status of each contract.',
+  },
+  '/sitemap': {
+    title: 'Sitemap',
+    description: 'Every page on Better Paombong, grouped by section.',
+  },
+};
 
-// Standalone pages: content/pages/about.md is served at /about
+// Standalone pages: content/pages/privacy.md is served at /privacy
 const PAGES_DIR = 'content/pages';
 
 // Slugs become file names, so anything unusual is left out rather than written
@@ -140,17 +161,14 @@ function renderPage(template, route, { title, description } = {}) {
 
 /** Sorts every address the content files link to into pages and dead ends. */
 function collectRoutes() {
-  const routes = [...APP_ROUTES];
+  const routes = Object.keys(APP_PAGES);
   const empty = [];
   const meta = {
-    '/sitemap': {
-      title: 'Sitemap',
-      description: 'Every page on Better Paombong, grouped by section.',
-    },
+    ...APP_PAGES,
     '/services': {
       title: 'Services',
       description:
-        'All services provided by the Paombong government. Find what you need for citizenship, business, education, and more.',
+        'Services of the municipal government of Paombong, by topic: what to bring, what it costs and which office to go to.',
     },
     '/government': {
       title: 'Government',

@@ -5,6 +5,44 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `/about` rebuilt as its own page, with a contact form that prepares a GitHub issue and sends nothing by itself
+- `/hotlines` and a red bar with emergency numbers on every page, both from `src/data/hotlines.ts`
+- Pages: Get involved, Transparency, Explore Paombong, History and culture, Sources and methods, Corrections and Privacy (`content/pages/`)
+- Home page search that understands common Filipino words (`src/lib/findPages.ts`)
+- Home page barangay map and population chart (`src/data/barangays.ts`, `src/data/population.ts`)
+- 2024 census totals and 2020 counts by barangay on Paombong at a glance
+- Phone numbers on content pages are links that people can tap to call (`src/lib/linkPhoneNumbers.ts`)
+- The project's Facebook page, linked in the footer, on `/about` and `/get-involved`, and in the structured data that search engines read (`VITE_FACEBOOK_URL`)
+- `/public-works`: the DPWH contracts for work in Paombong since 2016, with filters by barangay, type and status (`src/data/publicWorks.json`). CONTENT-MANAGEMENT.md explains how to update the list
+
+### Changed
+
+- New header, menus, footer and home page, with line drawings of Paombong's nipa, vinegar jars, salt and fishponds
+- `/services` and `/government` have their own page headings, and `/government` lists its pages right away
+- The Mayor and Vice Mayor page is no longer titled "Executive", and its side menu lists all four of its sections
+- The Sangguniang Bayan page has the same header as every other page
+- Paragraphs and lists keep to about 75 letters a line on wide screens, where they ran to about 100
+- Long text in tables wraps instead of running off the side, and two-column tables stay tables on phones
+- The language menu only lists languages that have a translation (`TRANSLATED_LANGUAGES` in `src/i18n/languages.ts`), so it stays hidden while English is the only one
+- `src/data/siteIndex.ts` is the one list of pages behind the sitemap and the home page search
+
+### Fixed
+
+- The site icon was an SVG, a format Google Search does not accept, and its other sizes were only added by JavaScript. `index.html` now lists an ICO and a PNG, redrawn so that they stay visible on dark backgrounds
+- The list view of tables on phones showed empty boxes when a table had no column titles, and mixed up cells that held links or bold text
+- Pages opened with a `#section` in the address now scroll to it, and the menu no longer covers the heading
+- Page titles were not picked up from Markdown files saved with Windows line endings
+- Lists on content pages no longer write debug lines to the browser console
+
+### Removed
+
+- `content/pages/about.md`, `CategoryGrid`, `GovernmentActivitySection` and `LinkCard`
+- `favicon-16x16.png` and `favicon-32x32.png`, which `favicon.ico` already holds
+
 ## [0.3.0] - 2026-07-29
 
 ### Added

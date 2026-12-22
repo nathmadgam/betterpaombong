@@ -20,34 +20,38 @@ Basic facts about the Municipality of Paombong, Bulacan: where it is, how many p
 
 |                                      |        |
 | ------------------------------------ | ------ |
+| **Population, 2024 census (PSA)**    | 58,453 |
 | **Population, 2020 census (PSA)**    | 55,696 |
 | **Population, 2021 barangay survey** | 71,419 |
+| **Households, 2024 census (PSA)**    | 17,256 |
 | **Households, 2015 (PSA)**           | 11,782 |
 | **Households, 2021 barangay survey** | 15,530 |
 
-The municipality publishes both figures. The 2020 census is the official count; the 2021 barangay survey was counted by the barangays and is much higher.
+The census is the official count. The municipality also publishes the 2021 barangay survey, which the barangays counted themselves and which is much higher.
+
+The home page has a [chart of every census since 1903](../../#population).
 
 ### Population and land area by barangay
 
-Population is from the 2015 census, the latest year the municipality breaks down by barangay. Land area is from the municipality's tax maps.
+The 2020 counts are from the Province of Bulacan's page on Paombong, and the 2015 counts and the land area from the municipality. The land area is based on its tax maps. We have not found a full list of the 2024 counts by barangay. You can also see these on the [barangay map](../../#barangay-map).
 
-| Barangay      | Population (2015) | Land area (hectares) |
-| ------------- | ----------------- | -------------------- |
-| Binakod       | 1,582             | 444.77               |
-| Kapitangan    | 4,262             | 208.68               |
-| Malumot       | 1,439             | 6.59                 |
-| Masukol       | 1,545             | 491.47               |
-| Pinalagdan    | 3,163             | 160.47               |
-| Poblacion     | 1,194             | 9.07                 |
-| San Isidro I  | 3,641             | 40.43                |
-| San Isidro II | 11,177            | 483.71               |
-| San Jose      | 5,211             | 997.51               |
-| San Roque     | 4,847             | 708.63               |
-| San Vicente   | 2,811             | 102.41               |
-| Santa Cruz    | 1,611             | 421.83               |
-| Santo Niño    | 3,640             | 108.05               |
-| Santo Rosario | 7,171             | 199.97               |
-| **Total**     | **53,294**        | **4,383.55**         |
+| Barangay      | Population (2020) | Population (2015) | Land area (hectares) |
+| ------------- | ----------------: | ----------------: | -------------------: |
+| Binakod       |             1,886 |             1,582 |               444.77 |
+| Kapitangan    |             4,708 |             4,262 |               208.68 |
+| Malumot       |             1,423 |             1,439 |                 6.59 |
+| Masukol       |             1,389 |             1,545 |               491.47 |
+| Pinalagdan    |             3,253 |             3,163 |               160.47 |
+| Poblacion     |             1,462 |             1,194 |                 9.07 |
+| San Isidro I  |             3,427 |             3,641 |                40.43 |
+| San Isidro II |            12,011 |            11,177 |               483.71 |
+| San Jose      |             5,209 |             5,211 |               997.51 |
+| San Roque     |             4,810 |             4,847 |               708.63 |
+| San Vicente   |             3,176 |             2,811 |               102.41 |
+| Santa Cruz    |             1,386 |             1,611 |               421.83 |
+| Santo Niño    |             3,574 |             3,640 |               108.05 |
+| Santo Rosario |             7,982 |             7,171 |               199.97 |
+| **Total**     |        **55,696** |        **53,294** |         **4,383.55** |
 
 The tax-map total is smaller than the official land area because the two come from different surveys.
 
@@ -123,4 +127,4 @@ The municipality gives two stories. One says the name comes from _bumbon_, an ol
 
 ---
 
-_Sources: Municipality of Paombong [Ecological Profile](https://paombong.gov.ph/ecological-profile/), [Socio-Economic Profile](https://paombong.gov.ph/socio-economic-profile/), [Physical and Demographic Profile](https://paombong.gov.ph/physical-demographic-profile/), [About Paombong](https://paombong.gov.ph/about-paombong/), [Heritage and Religious Sites](https://paombong.gov.ph/heritage-and-religious-sites/), [Local Chief Executive Historical Roster](https://paombong.gov.ph/local-chief-executive-historical-roster/) and [home page](https://paombong.gov.ph/), as read on 16 December 2026. Spotted an error? [Open an issue](https://github.com/nathmadgam/betterpaombong/issues)._
+_Sources: Municipality of Paombong [Ecological Profile](https://paombong.gov.ph/ecological-profile/), [Socio-Economic Profile](https://paombong.gov.ph/socio-economic-profile/), [Physical and Demographic Profile](https://paombong.gov.ph/physical-demographic-profile/), [About Paombong](https://paombong.gov.ph/about-paombong/), [Heritage and Religious Sites](https://paombong.gov.ph/heritage-and-religious-sites/), [Local Chief Executive Historical Roster](https://paombong.gov.ph/local-chief-executive-historical-roster/) and [home page](https://paombong.gov.ph/), as read on 16 December 2026; [Province of Bulacan](https://bulacan.gov.ph/cities-and-municipalities/paombong/) for the 2020 counts by barangay and [Wikipedia](https://en.wikipedia.org/wiki/Paombong) for the 2024 census, as read on 22 December 2026. Spotted an error? [Open an issue](https://github.com/nathmadgam/betterpaombong/issues)._

@@ -1,23 +1,24 @@
 {
   "site_name": "Better Paombong",
   "site_description": "A community-run portal for Paombong, Bulacan",
+  "site_tagline": "Run by volunteers, not official",
   "hero": {
-    "title": "Welcome to Better Paombong",
-    "subtitle": "A community-run portal for finding information about the Municipal Government of Paombong, Bulacan",
+    "title": "What do you need from the munisipyo?",
+    "subtitle": "Better Paombong is a community-run guide to the services, offices and officials of Paombong, Bulacan.",
     "nationalId": "National ID",
     "birthCertificate": "Birth Certificate",
     "businessRegistration": "Business Registration"
   },
   "services": {
-    "title": "Services & Information",
+    "title": "Services by topic",
     "governmentServices": "Government Services",
-    "description": "Access official government services quickly and easily. Find what you need for citizenship, business, education, and more.",
+    "description": "What to bring, what it costs and which office to go to, from the municipality's own documents.",
     "viewAll": "View All Services",
     "viewAllCategory": "View All"
   },
   "governmentActivity": {
-    "title": "Local Government",
-    "description": "Officials and offices of the Municipal Government of Paombong."
+    "title": "Who runs the municipality",
+    "description": "Elected in 2025 to serve until 2028."
   },
   "weather": {
     "title": "Weather Updates"
@@ -34,6 +35,10 @@
   "navbar": {
     "government": "Government",
     "services": "Services",
+    "transparency": "Transparency",
+    "explore": "Explore",
+    "about": "About",
+    "getinvolved": "Get involved",
     "hotlines": "Hotlines",
     "holidays": "Holidays"
   },

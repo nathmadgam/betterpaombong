@@ -11,10 +11,24 @@ import {
 } from 'react';
 import { TableWithToggle } from './TableWithToggle';
 import { nodeText, slugify } from './headings';
+import { cn } from './utils';
 
 // Tells a list item whether it sits in a numbered list, so it can show its
 // number instead of a bullet
 const OrderedListContext = createContext(false);
+
+/** Lets an email address wrap before the @ instead of in the middle. */
+function breakBeforeAt(address: ReactNode) {
+  if (typeof address !== 'string') return address;
+  const [name, domain] = address.split('@');
+  if (!domain) return address;
+  return (
+    <>
+      {name}
+      <wbr />@{domain}
+    </>
+  );
+}
 
 // Extended theme type to include dynamic component keys
 type ExtendedTheme = TypographyTheme & {
@@ -101,10 +115,6 @@ export function createMarkdownComponents(theme: TypographyTheme) {
       children,
       ...props
     }: { children?: ReactNode } & HTMLAttributes<HTMLUListElement>) => {
-      // Debug: Log what we're getting
-      console.log('UL Component - Props:', props);
-      console.log('UL Component - Children:', children);
-
       // Check if this ul contains task list items
       const hasTaskItems =
         Array.isArray(children) &&
@@ -113,8 +123,6 @@ export function createMarkdownComponents(theme: TypographyTheme) {
             typeof child === 'object' &&
             child?.props?.className?.includes('task-list-item')
         );
-
-      console.log('Has Task Items:', hasTaskItems);
 
       // For task lists, don't wrap with ul - just return children directly
       if (hasTaskItems) {
@@ -263,12 +271,15 @@ export function createMarkdownComponents(theme: TypographyTheme) {
       return (
         <a
           href={href}
-          className={theme.components.a}
+          className={cn(
+            theme.components.a,
+            href?.startsWith('tel:') && 'whitespace-nowrap'
+          )}
           target={isExternal ? '_blank' : undefined}
           rel={isExternal ? 'noopener noreferrer' : undefined}
           {...props}
         >
-          {children}
+          {href?.startsWith('mailto:') ? breakBeforeAt(children) : children}
         </a>
       );
     },
@@ -291,13 +302,8 @@ export function createMarkdownComponents(theme: TypographyTheme) {
     hr: ({ ...props }: HTMLAttributes<HTMLHRElement>) => (
       <hr className={theme.components.hr} {...props} />
     ),
-    table: ({
-      children,
-      ...props
-    }: { children?: ReactNode } & HTMLAttributes<HTMLTableElement>) => (
-      <TableWithToggle theme={theme} {...props}>
-        {children}
-      </TableWithToggle>
+    table: ({ children }: { children?: ReactNode }) => (
+      <TableWithToggle theme={theme}>{children}</TableWithToggle>
     ),
     thead: ({
       children,

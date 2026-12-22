@@ -1,48 +1,172 @@
-import React, { useEffect, useRef, useState } from 'react';
-import {
-  X,
-  Menu,
-  ChevronDown,
-  Globe,
-  Search,
-} from 'lucide-react';
-import { mainNavigation } from '../../data/navigation';
-import type { LanguageType } from '../../types/index';
-import { Link } from 'react-router';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { ChevronDown, Menu, Search, X } from 'lucide-react';
+import { Link, NavLink } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { LANGUAGES } from '../../i18n/languages';
+import { callToAction, mainNavigation } from '../../data/navigation';
 import { isMeilisearchEnabled } from '../../lib/meilisearch';
+import { cn } from '../../lib/utils';
+import type { NavigationItem } from '../../types';
 import Container from '../ui/Container';
+import HotlineBar from './HotlineBar';
+import LanguageSelect from './LanguageSelect';
 
-const utilityLinks = [
-  { label: 'Join Us', href: 'https://about.bettergov.ph/volunteer' },
-  { label: 'About BetterGov', href: 'https://bettergov.ph/about' },
-  { label: 'Official Gov.ph', href: 'https://www.gov.ph' },
-  { label: 'Hotlines', href: 'https://bettergov.ph/philippines/hotlines' },
-];
-
-const navLinkClass =
-  'inline-flex items-center gap-1.5 whitespace-nowrap px-5 py-3 font-display text-base font-semibold text-ed-ink-2 no-underline transition-colors hover:bg-ed-navy-tint hover:text-ed-navy';
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  cn(
+    'flex h-full items-center whitespace-nowrap border-y-[3px] border-transparent font-display text-base font-semibold text-ed-ink-2 no-underline transition-colors hover:text-ed-navy',
+    isActive && 'border-b-ed-navy text-ed-navy'
+  );
 
 const mobileLinkClass =
-  'flex w-full items-center justify-between px-4 py-3 font-display text-base font-semibold text-ed-ink-2 hover:bg-ed-navy-tint hover:text-ed-navy';
+  'flex min-h-12 w-full items-center justify-between px-4 md:px-6 font-display text-lg font-semibold text-ed-ink no-underline hover:bg-ed-navy-tint hover:text-ed-navy';
 
-const Navbar: React.FC = () => {
+const ctaClass =
+  'items-center justify-center whitespace-nowrap bg-ed-navy px-5 font-display text-base font-semibold text-white no-underline transition-colors hover:bg-ed-navy-ink';
+
+interface MenuItemProps {
+  item: NavigationItem;
+  label: string;
+}
+
+/** A top item of the desktop menu, with its pages in a panel below it. */
+function DesktopItem({ item, label }: MenuItemProps) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const toggle = useRef<HTMLButtonElement>(null);
+  const close = () => setOpen(false);
+
+  if (!item.children) {
+    return (
+      <li>
+        <NavLink to={item.href} className={navLinkClass}>
+          {label}
+        </NavLink>
+      </li>
+    );
+  }
+
+  return (
+    <li
+      className="relative flex"
+      // Touch screens open the panel with the arrow button instead
+      onPointerEnter={e => e.pointerType === 'mouse' && setOpen(true)}
+      onPointerLeave={e => e.pointerType === 'mouse' && close()}
+      onBlur={e => !e.currentTarget.contains(e.relatedTarget) && close()}
+      onKeyDown={e => {
+        if (e.key !== 'Escape' || !open) return;
+        close();
+        toggle.current?.focus();
+      }}
+    >
+      <NavLink to={item.href} onClick={close} className={navLinkClass}>
+        {label}
+      </NavLink>
+      <button
+        ref={toggle}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-label={`${label} menu`}
+        onClick={() => setOpen(!open)}
+        className="flex w-7 items-center justify-center text-ed-ink-2 hover:text-ed-navy"
+      >
+        <ChevronDown
+          className={cn('h-4 w-4 transition-transform', open && 'rotate-180')}
+          aria-hidden
+        />
+      </button>
+      <ul
+        id={panelId}
+        className={cn(
+          'absolute -left-5 top-full z-50 border border-ed-rule bg-ed-paper py-2 shadow-[0_12px_28px_-12px_rgb(12_27_51/0.28)] transition-[opacity,transform,visibility] duration-150',
+          item.children.length > 8 ? 'grid w-[540px] grid-cols-2' : 'w-72',
+          open ? 'visible opacity-100' : 'invisible -translate-y-1 opacity-0'
+        )}
+      >
+        {item.children.map(child => (
+          <li key={child.label}>
+            <Link
+              to={child.href}
+              onClick={close}
+              className="block px-5 py-2.5 text-[15px] text-ed-ink-2 no-underline hover:bg-ed-navy-tint hover:text-ed-navy"
+            >
+              {child.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}
+
+/** A top item of the phone menu; items with pages fold open. */
+function MobileItem({
+  item,
+  label,
+  onNavigate,
+}: MenuItemProps & { onNavigate: () => void }) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+
+  if (!item.children) {
+    return (
+      <li>
+        <Link to={item.href} onClick={onNavigate} className={mobileLinkClass}>
+          {label}
+        </Link>
+      </li>
+    );
+  }
+
+  return (
+    <li>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen(!open)}
+        className={mobileLinkClass}
+      >
+        {label}
+        <ChevronDown
+          className={cn('h-5 w-5 transition-transform', open && 'rotate-180')}
+          aria-hidden
+        />
+      </button>
+      <ul id={panelId} hidden={!open} className="bg-ed-paper-2 py-2">
+        {item.children.map(child => (
+          <li key={child.label}>
+            <Link
+              to={child.href}
+              onClick={onNavigate}
+              className="flex min-h-11 items-center px-7 text-base text-ed-ink-2 no-underline hover:text-ed-navy md:px-9"
+            >
+              {child.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}
+
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeMenu, setActiveMenu] = useState<string | null>(null);
-  const { t, i18n } = useTranslation('common');
-  const headerRef = useRef<HTMLElement>(null);
+  const { t } = useTranslation('common');
+  const rowRef = useRef<HTMLDivElement>(null);
+  const closeMenu = () => setIsOpen(false);
 
   // Publish the sticky header's height so in-page anchors and sticky
-  // sidebars can clear it (see --header-height in index.css).
-  useEffect(() => {
-    const header = headerRef.current;
-    if (!header) return;
+  // sidebars can clear it (see --header-height in index.css). It has to be
+  // known before ScrollToTop jumps to a section named in the address.
+  useLayoutEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
     const root = document.documentElement;
-    const observer = new ResizeObserver(() => {
-      root.style.setProperty('--header-height', `${header.offsetHeight}px`);
-    });
-    observer.observe(header);
+    const publish = () =>
+      root.style.setProperty('--header-height', `${row.offsetHeight}px`);
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(row);
     return () => {
       observer.disconnect();
       root.style.removeProperty('--header-height');
@@ -50,226 +174,130 @@ const Navbar: React.FC = () => {
   }, []);
 
   const navLabel = (label: string) =>
-    t(`navbar.${label.replace(' ', '').toLowerCase()}`);
-
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-    if (isOpen) {
-      setActiveMenu(null);
-    }
-  };
-
-  const closeMenu = () => {
-    setIsOpen(false);
-    setActiveMenu(null);
-  };
-
-  const toggleSubmenu = (label: string) => {
-    setActiveMenu(activeMenu === label ? null : label);
-  };
-
-  const changeLanguage = (newLanguage: LanguageType) => {
-    i18n.changeLanguage(newLanguage);
-  };
-
-  const languageSelect = (className: string) => (
-    <select
-      value={i18n.language}
-      onChange={e => changeLanguage(e.target.value as LanguageType)}
-      aria-label="Language"
-      className={className}
-    >
-      {Object.entries(LANGUAGES).map(([code, lang]) => (
-        <option key={code} value={code} className="text-ed-ink">
-          {lang.nativeName}
-        </option>
-      ))}
-    </select>
-  );
+    t(`navbar.${label.replace(/ /g, '').toLowerCase()}`, {
+      defaultValue: label,
+    });
 
   return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-50 border-b border-ed-rule bg-ed-paper"
-    >
-      {/* Utility strip */}
-      <div className="bg-ed-navy-2 text-white">
-        <Container className="flex h-9 items-center justify-between gap-4">
-          <span className="eyebrow hidden text-[10px] text-white/80 md:block">
-            Republic of the Philippines
-          </span>
-          <div className="flex min-w-0 items-center gap-5 overflow-x-auto whitespace-nowrap text-xs">
-            {utilityLinks.map(link => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-                className="text-white/85 no-underline hover:text-white hover:underline"
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="hidden md:block">
-              {languageSelect(
-                'border border-white/30 bg-transparent px-2 py-0.5 text-xs text-white hover:border-white focus:border-white'
-              )}
-            </div>
-          </div>
-        </Container>
-      </div>
+    <>
+      <a
+        href="#main"
+        className="absolute left-4 top-2 z-[60] -translate-y-20 bg-ed-navy-ink px-4 py-2 font-semibold text-white focus:translate-y-0"
+      >
+        Skip to content
+      </a>
+      <HotlineBar />
+      <header className="sticky top-0 z-50 border-b border-ed-rule bg-ed-paper print:hidden">
+        <div ref={rowRef}>
+          <Container className="flex h-16 items-center justify-between gap-6 lg:h-[76px]">
+            <Link
+              to="/"
+              className="flex items-center gap-3 no-underline"
+              onClick={closeMenu}
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}logo.svg`}
+                alt=""
+                width={44}
+                height={44}
+                className="h-10 w-10 shrink-0 lg:h-11 lg:w-11"
+              />
+              <span>
+                <span className="block whitespace-nowrap font-display text-lg font-bold leading-tight tracking-[-0.01em] text-ed-ink lg:text-xl">
+                  {t('site_name')}
+                </span>
+                <span className="block whitespace-nowrap text-xs text-ed-ink-2">
+                  {t('site_tagline')}
+                </span>
+              </span>
+            </Link>
 
-      {/* Masthead */}
-      <Container className="flex items-center justify-between gap-6 py-4">
-        <div className="flex items-center gap-6">
-          <Link
-            to="/"
-            className="flex items-center gap-3 no-underline"
-            onClick={closeMenu}
-          >
-            <img
-              src={`${import.meta.env.BASE_URL}logo.svg`}
-              alt=""
-              width={44}
-              height={44}
-              className="h-11 w-11 shrink-0 max-md:h-9 max-md:w-9"
-            />
-            <span className="font-display text-xl font-bold leading-tight tracking-[-0.01em] text-ed-ink max-md:text-lg">
-              {import.meta.env.VITE_GOVERNMENT_NAME}
-            </span>
-          </Link>
-          <p className="eyebrow hidden max-w-[300px] border-l border-ed-rule pl-6 text-[10px] leading-tight tracking-[0.16em] text-ed-ink-3 xl:block">
-            {t('site_description')}
-          </p>
+            <nav aria-label="Main" className="hidden h-full lg:block">
+              <ul className="flex h-full items-stretch gap-4 xl:gap-8">
+                {mainNavigation.map(item => (
+                  <DesktopItem
+                    key={item.label}
+                    item={item}
+                    label={navLabel(item.label)}
+                  />
+                ))}
+                {isMeilisearchEnabled && (
+                  <li>
+                    <NavLink to="/search" className={navLinkClass}>
+                      <Search className="h-4 w-4 xl:mr-1.5" aria-hidden />
+                      <span className="sr-only xl:not-sr-only">Search</span>
+                    </NavLink>
+                  </li>
+                )}
+                <li className="flex items-center">
+                  <Link
+                    to={callToAction.href}
+                    className={cn(ctaClass, 'inline-flex h-11')}
+                  >
+                    {navLabel(callToAction.label)}
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+              className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-ed-ink hover:bg-ed-navy-tint hover:text-ed-navy lg:hidden"
+            >
+              <span className="sr-only">
+                {isOpen ? 'Close main menu' : 'Open main menu'}
+              </span>
+              {isOpen ? (
+                <X className="h-6 w-6" aria-hidden />
+              ) : (
+                <Menu className="h-6 w-6" aria-hidden />
+              )}
+            </button>
+          </Container>
         </div>
 
-        {isMeilisearchEnabled && (
-          <Link
-            to="/search"
-            className="hidden h-11 items-center gap-2.5 border border-ed-navy px-5 text-sm font-medium text-ed-navy no-underline transition-colors hover:bg-ed-navy hover:text-white lg:inline-flex"
-          >
-            <Search className="h-4 w-4" aria-hidden />
-            Search
-          </Link>
-        )}
-
-        {/* Mobile menu button */}
-        <button
-          onClick={toggleMenu}
-          aria-expanded={isOpen}
-          className="inline-flex items-center justify-center p-2 text-ed-ink hover:bg-ed-navy-tint hover:text-ed-navy lg:hidden"
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          hidden={!isOpen}
+          className="max-h-[calc(100dvh-var(--header-height,64px))] overflow-y-auto overscroll-contain border-t border-ed-rule bg-ed-paper lg:hidden"
         >
-          <span className="sr-only">
-            {isOpen ? 'Close main menu' : 'Open main menu'}
-          </span>
-          {isOpen ? (
-            <X className="h-6 w-6" aria-hidden="true" />
-          ) : (
-            <Menu className="h-6 w-6" aria-hidden="true" />
-          )}
-        </button>
-      </Container>
-
-      {/* Desktop navigation */}
-      <nav className="hidden border-t border-ed-rule lg:block">
-        <Container className="flex items-center">
-          {mainNavigation.map(item => (
-            <div key={item.label} className="group relative">
-              <Link to={item.href} className={navLinkClass}>
-                {navLabel(item.label)}
-                {item.children && (
-                  <ChevronDown className="h-4 w-4" aria-hidden />
-                )}
-              </Link>
-              {item.children && (
-                <div className="invisible absolute left-0 z-50 min-w-64 border border-ed-rule bg-ed-paper py-2 opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                  <div role="menu" aria-orientation="vertical">
-                    {item.children.map(child => (
-                      <Link
-                        key={child.label}
-                        to={child.href}
-                        className="block px-4 py-2.5 text-sm text-ed-ink-2 no-underline hover:bg-ed-navy-tint hover:text-ed-navy"
-                        role="menuitem"
-                      >
-                        {child.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          ))}
-          <Link to="/about" className={navLinkClass}>
-            About
-          </Link>
-        </Container>
-      </nav>
-
-      {/* Mobile menu */}
-      <div
-        className={`border-t border-ed-rule bg-ed-paper lg:hidden ${isOpen ? 'block' : 'hidden'}`}
-      >
-        <Container className="space-y-1 px-0 py-3">
-          {mainNavigation.map(item =>
-            item.children ? (
-              <div key={item.label}>
-                <button
-                  onClick={() => toggleSubmenu(item.label)}
-                  aria-expanded={activeMenu === item.label}
+          <ul className="divide-y divide-ed-rule">
+            {mainNavigation.map(item => (
+              <MobileItem
+                key={item.label}
+                item={item}
+                label={navLabel(item.label)}
+                onNavigate={closeMenu}
+              />
+            ))}
+            {isMeilisearchEnabled && (
+              <li>
+                <Link
+                  to="/search"
+                  onClick={closeMenu}
                   className={mobileLinkClass}
                 >
-                  {navLabel(item.label)}
-                  <ChevronDown
-                    className={`h-5 w-5 transition-transform ${
-                      activeMenu === item.label ? 'rotate-180' : ''
-                    }`}
-                    aria-hidden
-                  />
-                </button>
-                {activeMenu === item.label && (
-                  <div className="space-y-1 border-l-2 border-ed-navy bg-ed-paper-2 py-2 ml-4">
-                    {item.children.map(child => (
-                      <Link
-                        key={child.label}
-                        to={child.href}
-                        onClick={closeMenu}
-                        className="block px-4 py-2 text-sm text-ed-ink-2 hover:text-ed-navy"
-                      >
-                        {child.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link
-                key={item.label}
-                to={item.href}
-                onClick={closeMenu}
-                className={mobileLinkClass}
-              >
-                {navLabel(item.label)}
-              </Link>
-            )
-          )}
-          <Link to="/about" onClick={closeMenu} className={mobileLinkClass}>
-            About
-          </Link>
-          {isMeilisearchEnabled && (
-            <Link to="/search" onClick={closeMenu} className={mobileLinkClass}>
-              Search
-            </Link>
-          )}
-          <div className="mt-2 flex items-center gap-2 border-t border-ed-rule px-4 pt-4">
-            <Globe className="h-5 w-5 text-ed-ink-2" aria-hidden />
-            {languageSelect(
-              'border border-ed-rule-strong bg-ed-paper px-2 py-1 text-sm text-ed-ink hover:border-ed-navy focus:border-ed-navy'
+                  Search
+                </Link>
+              </li>
             )}
+          </ul>
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ed-rule px-4 py-4 md:px-6">
+            <Link
+              to={callToAction.href}
+              onClick={closeMenu}
+              className={cn(ctaClass, 'inline-flex h-12')}
+            >
+              {navLabel(callToAction.label)}
+            </Link>
+            <LanguageSelect className="h-11 border border-ed-rule-strong bg-ed-paper px-2 text-base text-ed-ink hover:border-ed-navy" />
           </div>
-        </Container>
-      </div>
-    </header>
+        </nav>
+      </header>
+    </>
   );
-};
-
-export default Navbar;
+}

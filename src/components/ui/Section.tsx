@@ -4,7 +4,7 @@ import Container from './Container';
 const tones = {
   paper: 'bg-ed-paper',
   tint: 'bg-ed-paper-2',
-  navy: 'bg-ed-navy-2 text-white',
+  navy: 'on-dark bg-ed-navy-2 text-white',
 };
 
 export default function Section({

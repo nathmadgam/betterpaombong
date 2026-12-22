@@ -4,10 +4,18 @@ import {
   getCategorySubcategories,
   type CategoryIndex,
 } from '../data/yamlLoader';
-import GovernmentActivitySection from '../components/home/GovernmentActivitySection';
+import CategoryDirectory from '../components/home/CategoryDirectory';
 import CategoryPage from '../components/sections/CategoryPage';
+import PageHeader from '../components/sections/PageHeader';
+import PageList from '../components/sections/PageList';
 import SEO from '../components/SEO';
+import Section from '../components/ui/Section';
 import { useState, useEffect } from 'react';
+
+// With a single category, /government lists its pages right away instead of
+// showing one link to them.
+const { categories } = governmentCategories;
+const onlyCategory = categories.length === 1 ? categories[0] : undefined;
 
 const Government: React.FC = () => {
   const { category } = useParams();
@@ -17,33 +25,40 @@ const Government: React.FC = () => {
   });
   const [loading, setLoading] = useState(false);
 
-  const getCategory = () => {
-    return governmentCategories.categories.find(c => c.slug === category);
-  };
-
-  const categoryData = getCategory();
+  const categoryData = category
+    ? categories.find(c => c.slug === category)
+    : onlyCategory;
   useEffect(() => {
-    if (category && categoryData) {
+    if (categoryData) {
       setLoading(true);
-      getCategorySubcategories(category)
+      getCategorySubcategories(categoryData.slug)
         .then(setCategoryIndex)
         .catch(console.error)
         .finally(() => setLoading(false));
     }
-  }, [category, categoryData]);
+  }, [categoryData]);
 
   if (!category) {
+    const description = `Officials and offices of the local government of ${import.meta.env.VITE_GOVERNMENT_NAME}.`;
     return (
       <>
         <SEO
           title="Government"
-          description={`Officials and offices of the local government of ${import.meta.env.VITE_GOVERNMENT_NAME}.`}
+          description={description}
           keywords="local government, officials, offices, departments"
         />
-        <GovernmentActivitySection
-          title="Local government"
-          description={`Officials and offices of the local government of ${import.meta.env.VITE_GOVERNMENT_NAME}.`}
-        />
+        <PageHeader title="Local government" description={description} />
+        <Section>
+          {onlyCategory ? (
+            <PageList
+              pages={categoryIndex.pages}
+              layout={categoryIndex.layout}
+              basePath={`/government/${onlyCategory.slug}`}
+            />
+          ) : (
+            <CategoryDirectory categories={categories} basePath="/government" />
+          )}
+        </Section>
       </>
     );
   }

@@ -43,7 +43,7 @@ export default function Search() {
   }, [query]);
 
   return (
-    <main className="flex-grow">
+    <>
       <section className="bg-ed-navy-2 py-12 text-white md:py-16">
         <Container>
           <p className="eyebrow text-white/75">Search</p>
@@ -120,6 +120,6 @@ export default function Search() {
           </p>
         )}
       </Container>
-    </main>
+    </>
   );
 }
