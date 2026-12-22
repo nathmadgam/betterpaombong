@@ -1,0 +1,1816 @@
+[
+  {
+    "id": "16CC0016",
+    "title": "Road concreting, Santo Rosario",
+    "record": "CONCRETING/IMPROVEMENT OF ROAD STO. ROSARIO, MUNICIPALITY OF PAOMBONG, BUACAN",
+    "type": "roads",
+    "barangays": ["santo-rosario"],
+    "status": "finished",
+    "cost": 4690756.25,
+    "started": "2016-03-22",
+    "finished": "2016-04-20",
+    "budgetYear": 2016,
+    "contractors": [
+      {
+        "name": "F.R. Mapilisan Construction"
+      }
+    ]
+  },
+  {
+    "id": "16CC0029",
+    "title": "Sapang Patay Bridge, San Isidro II",
+    "record": "CONSTRUCTION/IMPROVEMENT OF SAPANG PATAY BRIDGE SAN ISIDRO II, PAOMBONG, BULACAN",
+    "type": "bridges",
+    "barangays": ["san-isidro-ii"],
+    "status": "finished",
+    "cost": 10793678.1,
+    "started": "2016-09-26",
+    "finished": "2017-01-23",
+    "budgetYear": 2016,
+    "contractors": [
+      {
+        "name": "GVDPM Construction Corp."
+      }
+    ]
+  },
+  {
+    "id": "16CC0087",
+    "title": "Multi-purpose building, San Isidro II",
+    "record": "CONSTRUCTION/IMPROVEMENT OF MULTI-PURPOSE BUILDING AT SAN ISIDRO II, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-isidro-ii"],
+    "status": "finished",
+    "cost": 1399817.69,
+    "started": "2016-08-31",
+    "finished": "2016-11-28",
+    "budgetYear": 2016,
+    "contractors": [
+      {
+        "name": "JMK Builders Construction"
+      }
+    ]
+  },
+  {
+    "id": "16CC0089",
+    "title": "Multi-purpose building, San Roque",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING BRGY. SAN ROQUE, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-roque"],
+    "status": "finished",
+    "cost": 948623.48,
+    "started": "2016-10-09",
+    "finished": "2017-01-06",
+    "budgetYear": 2016,
+    "contractors": [
+      {
+        "name": "Adimre Construction"
+      }
+    ]
+  },
+  {
+    "id": "16CC0126",
+    "title": "Farm-to-market roads in San Isidro II, Pinalagdan and Kapitangan",
+    "record": "PACKAGE VII-DA-2016CONCRETING OF SITIO BANGUNGON-SAN ISIDRO II FARM TO MARKET ROAD, PINALAGDAN FARM TO MARKET ROAD & SITIO PUKYOT KAPITANGAN FARM TO MARKET ROAD PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["kapitangan", "pinalagdan", "san-isidro-ii"],
+    "status": "finished",
+    "cost": 5786330.37,
+    "started": "2016-11-17",
+    "finished": "2017-02-14",
+    "budgetYear": 2016,
+    "contractors": [
+      {
+        "name": "A.R.L. Construction"
+      }
+    ]
+  },
+  {
+    "id": "16CC0177",
+    "title": "Two-storey, four-classroom building, Kapitangan National High School",
+    "record": "CONSTRUCTION OF TWO STOREY FOUR CLASSROOM - KAPITANGAN NHS PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["kapitangan"],
+    "status": "finished",
+    "cost": 5981549.53,
+    "started": "2017-06-06",
+    "finished": "2017-10-03",
+    "budgetYear": 2016,
+    "contractors": [
+      {
+        "name": "F.R. Mapilisan Construction"
+      }
+    ]
+  },
+  {
+    "id": "16CC0194",
+    "title": "Four-storey, eight-classroom building, San Roque National High School",
+    "record": "CONSTRUCTION OF FOUR STOREY EIGHT CLASSROOM - SAN ROQUE NATIONAL HIGH SCHOOL PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-roque"],
+    "status": "finished",
+    "cost": 12867587.17,
+    "started": "2019-01-09",
+    "finished": "2019-07-07",
+    "budgetYear": 2016,
+    "contractors": [
+      {
+        "name": "AMP 723 Construction Corporation"
+      }
+    ]
+  },
+  {
+    "id": "17CC0004",
+    "title": "Road repair, Santa Cruz",
+    "record": "REPAIR/REHABILITATION OF CONCRETING ROADS STA. CRUZ, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["santa-cruz"],
+    "status": "finished",
+    "cost": 1896167.17,
+    "started": "2017-03-05",
+    "finished": "2017-06-02",
+    "budgetYear": 2017,
+    "contractors": [
+      {
+        "name": "F.R. Mapilisan Construction"
+      }
+    ]
+  },
+  {
+    "id": "17CC0029",
+    "title": "Barangay hall repair, Santa Cruz",
+    "record": "REPAIR/REHABILITATION OF MULTI-PURPOSE BUILDING (BARANGAY HALL) STA. CRUZ, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["santa-cruz"],
+    "status": "finished",
+    "cost": 790101.06,
+    "started": "2017-03-05",
+    "finished": "2017-04-03",
+    "budgetYear": 2017,
+    "contractors": [
+      {
+        "name": "F.R. Mapilisan Construction"
+      }
+    ]
+  },
+  {
+    "id": "17CC0048",
+    "title": "Pathway with slope protection, Binakod",
+    "record": "CONSTRUCTION OF PATHWAY WITH SLOPE PROTECTION AT BRGY. BINACOD, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["binakod"],
+    "status": "finished",
+    "cost": 1875915.81,
+    "started": "2017-07-24",
+    "finished": "2017-09-21",
+    "budgetYear": 2017,
+    "contractors": [
+      {
+        "name": "Adimre Construction"
+      }
+    ]
+  },
+  {
+    "id": "17CC0093",
+    "title": "Bank protection (revetment) along Labangan Channel, Pinalagdan",
+    "record": "CONSTRUCTION OF REVETMENT ALONG LABANGAN CHANNEL PINALAGDAN SECTION PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["pinalagdan"],
+    "status": "finished",
+    "cost": 46247100.46,
+    "started": "2017-07-04",
+    "finished": "2018-01-29",
+    "budgetYear": 2017,
+    "contractors": [
+      {
+        "name": "Sto. Cristo Construction & Trading Inc."
+      }
+    ]
+  },
+  {
+    "id": "17CC0094",
+    "title": "Bank protection (revetment) along Labangan Channel, San Isidro II",
+    "record": "CONSTRUCTION OF REVETMENT ALONG LABANGAN CHANNEL SAN ISIDRO II SECTION PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["san-isidro-ii"],
+    "status": "finished",
+    "cost": 46285797.5,
+    "started": "2017-06-08",
+    "finished": "2018-01-03",
+    "budgetYear": 2017,
+    "contractors": [
+      {
+        "name": "525 Construction"
+      },
+      {
+        "name": "M.G. Salazar Construction Corp."
+      }
+    ]
+  },
+  {
+    "id": "17CC0132",
+    "title": "Two-storey, four-classroom school building, Santo Niño",
+    "record": "CONSTRUCTION OF TWO STOREY FOUR CLASSROOM SCHOOL BUILDING AT STO. NINO, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["santo-nino"],
+    "status": "finished",
+    "cost": 7364816.16,
+    "started": "2017-11-20",
+    "finished": "2018-05-18",
+    "budgetYear": 2017,
+    "contractors": [
+      {
+        "name": "Adimre Construction"
+      }
+    ]
+  },
+  {
+    "id": "17CC0158",
+    "title": "Multi-purpose building repair, San Vicente",
+    "record": "REPAIR/REHABILITATION OF MULTI-PURPOSE BUILDING SAN VICENTE, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-vicente"],
+    "status": "finished",
+    "cost": 949834.79,
+    "started": "2017-10-12",
+    "finished": "2017-12-10",
+    "budgetYear": 2017,
+    "contractors": [
+      {
+        "name": "Micharian Builders and Trading"
+      }
+    ]
+  },
+  {
+    "id": "17CC0171",
+    "title": "Flood control along Labangan Channel, San Isidro II",
+    "record": "CONSTRUCTION/MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS - CONSTRUCTION OF FLOOD CONTROL STRUCTURES ALONG LABANGAN CHANNEL K007+800 TO K008+302 SAN ISIDRO II, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["san-isidro-ii"],
+    "status": "finished",
+    "cost": 18622384.31,
+    "started": "2017-11-06",
+    "finished": "2018-03-05",
+    "budgetYear": 2017,
+    "contractors": [
+      {
+        "name": "Alpha & Omega Gen. Contractor & Development Corp.",
+        "revoked": true
+      }
+    ]
+  },
+  {
+    "id": "17CC0239",
+    "title": "One-storey, two-classroom building, Santo Niño Elementary School",
+    "record": "CONSTRUCTION OF ONE STOREY TWO CLASSROOM - STO. NINO ELEMENTARY SCHOOL PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["santo-nino"],
+    "status": "finished",
+    "cost": 2875231.97,
+    "started": "2017-12-27",
+    "finished": "2018-05-05",
+    "budgetYear": 2017,
+    "contractors": [
+      {
+        "name": "F.R. Mapilisan Construction"
+      }
+    ]
+  },
+  {
+    "id": "17CC0262",
+    "title": "Two-storey, four-classroom building, Kapitangan National High School",
+    "record": "CONSTRUCTION OF TWO STOREY FOUR CLASSROOM - KAPITANGAN NATIONAL HIGH SCHOOL PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["kapitangan"],
+    "status": "finished",
+    "cost": 8136034.18,
+    "started": "2018-01-09",
+    "finished": "2018-07-07",
+    "budgetYear": 2017,
+    "contractors": [
+      {
+        "name": "F.R. Mapilisan Construction"
+      }
+    ]
+  },
+  {
+    "id": "17CC0379",
+    "title": "Two-storey, four-classroom building, Pulo Elementary School",
+    "record": "CONSTRUCTION OF TWO STOREY FOUR CLASSROOM PULO ELEMENTARY SCHOOL PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-isidro-i"],
+    "status": "finished",
+    "cost": 9794577.01,
+    "started": "2018-09-09",
+    "finished": "2019-04-06",
+    "budgetYear": 2017,
+    "contractors": [
+      {
+        "name": "F.R. Mapilisan Construction"
+      }
+    ]
+  },
+  {
+    "id": "18C00057",
+    "title": "Bank protection (revetment), Masukol",
+    "record": "LOCAL INFRASTRUCTURE PROGRAM - FLOOD CONTROL STRUCTURE, CONSTRUCTION OF REVETMENT - CONSTRUCTION OF A REVETMENT AT MASUKOL, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["masukol"],
+    "status": "finished",
+    "cost": 197998273.92,
+    "started": "2018-09-17",
+    "finished": "2020-06-01",
+    "budgetYear": 2018,
+    "contractors": [
+      {
+        "name": "Newbig Four J Construction Inc."
+      }
+    ]
+  },
+  {
+    "id": "18CC0031",
+    "title": "Barangay road, Purok 6 Sikad Road, Kapitangan",
+    "record": "CONSTRUCTION OF BARANGAY ROAD AT PK. 6 SIKAD ROAD BRGY. KAPITANGAN, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["kapitangan"],
+    "status": "finished",
+    "cost": 1861590.28,
+    "started": "2018-02-27",
+    "finished": "2018-05-05",
+    "budgetYear": 2018,
+    "contractors": [
+      {
+        "name": "WBX Construction, Inc"
+      }
+    ]
+  },
+  {
+    "id": "18CC0032",
+    "title": "Barangay road, Santo Rosario",
+    "record": "CONSTRUCTION OF BARANGAY ROAD STO. ROSARIO, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["santo-rosario"],
+    "status": "finished",
+    "cost": 1395015.61,
+    "started": "2018-08-24",
+    "finished": "2018-10-25",
+    "budgetYear": 2018,
+    "contractors": [
+      {
+        "name": "Three Poll Builders and Supply"
+      }
+    ]
+  },
+  {
+    "id": "18CC0057",
+    "title": "Dike or seawall, Masukol",
+    "record": "CONSTRUCTION/REHABILITATION/IMPROVEMENT OF DIKE/SEAWALL AT MASUKOL, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["masukol"],
+    "status": "finished",
+    "cost": 27929545.33,
+    "started": "2018-03-13",
+    "finished": "2018-12-07",
+    "budgetYear": 2018,
+    "contractors": [
+      {
+        "name": "St. Timothy Construction Corporation",
+        "revoked": true
+      }
+    ]
+  },
+  {
+    "id": "18CC0116",
+    "title": "Slope protection, Santo Niño",
+    "record": "CONSTRUCTION/MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS: CONSTRUCTION/REHABILITATION OF SLOPE PROTECTION IN STO. NINO, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["santo-nino"],
+    "status": "finished",
+    "cost": 28003561.17,
+    "started": "2018-04-02",
+    "finished": "2018-12-27",
+    "budgetYear": 2018,
+    "contractors": [
+      {
+        "name": "St. Timothy Construction Corporation",
+        "revoked": true
+      }
+    ]
+  },
+  {
+    "id": "18CC0117",
+    "title": "Dike or seawall, Sitio Lantad, Binakod",
+    "record": "CONSTRUCTION/MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS: CONSTRUCTION/REHABILITATION/IMPROVEMENTY OF DIKE/SEAWALL AT BINAKOD (SITIO LANTAD), PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["binakod"],
+    "status": "finished",
+    "cost": 27966454.58,
+    "started": "2018-05-15",
+    "finished": "2019-02-08",
+    "budgetYear": 2018,
+    "contractors": [
+      {
+        "name": "Alpha & Omega Gen. Contractor & Development Corp.",
+        "revoked": true
+      }
+    ]
+  },
+  {
+    "id": "18CC0137",
+    "title": "Multi-purpose building, San Isidro II",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING SAN ISIDRO II, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-isidro-ii"],
+    "status": "finished",
+    "cost": 949153.13,
+    "started": "2018-03-27",
+    "finished": "2018-05-25",
+    "budgetYear": 2018,
+    "contractors": [
+      {
+        "name": "Hyper J Construction & Supply"
+      }
+    ]
+  },
+  {
+    "id": "18CC0229",
+    "title": "Multi-purpose building repair, San Roque",
+    "record": "REHABILITATION OF MULTI-PURPOSE BUILDING SAN ROQUE, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-roque"],
+    "status": "finished",
+    "cost": 1410795.34,
+    "started": "2018-06-17",
+    "finished": "2018-08-15",
+    "budgetYear": 2018,
+    "contractors": [
+      {
+        "name": "Adimre Construction"
+      }
+    ]
+  },
+  {
+    "id": "18CC0263",
+    "title": "Day care center, San Jose",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING (DAY CARE CENTER) SAN JOSE, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-jose"],
+    "status": "finished",
+    "cost": 1410763.17,
+    "started": "2018-07-13",
+    "finished": "2018-08-22",
+    "budgetYear": 2018,
+    "contractors": [
+      {
+        "name": "Sang Grupo Builders Inc."
+      }
+    ]
+  },
+  {
+    "id": "18CC0294",
+    "title": "Bank protection (revetment) along Labangan Channel, Pinalagdan",
+    "record": "CONSTRUCTION/MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS: CONSTRUCTION OF REVETMENT ALONG LABANGAN CHANNEL AT PINALAGDAN, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["pinalagdan"],
+    "status": "finished",
+    "cost": 28003010.51,
+    "started": "2018-08-10",
+    "finished": "2019-05-06",
+    "budgetYear": 2018,
+    "contractors": [
+      {
+        "name": "Eduardo T. Santos Construction & Supplies"
+      }
+    ]
+  },
+  {
+    "id": "18CC0355",
+    "title": "Two-storey, eight-classroom building, San Roque National High School",
+    "record": "CONSTRUCTION OF TWO STOREY EIGHT CLASSROOM - SAN ROQUE NATIONAL HIGH SCHOOL PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-roque"],
+    "status": "finished",
+    "cost": 25712758.65,
+    "started": "2018-10-25",
+    "finished": "2019-03-23",
+    "budgetYear": 2018,
+    "contractors": [
+      {
+        "name": "A.R.L. Construction"
+      }
+    ]
+  },
+  {
+    "id": "19C00027",
+    "title": "Bank protection (revetment) on the Paombong River, Masukol and Binakod",
+    "record": "LOCAL INFRASTRUCTURE PROGRAM-FLOOD CONTROL AND DRAINAGE-FLOOD CONTROL STRUCTURES/FACILITIES-CONSTRUCTION REVETMENT OF MASUKOL, BINAKOD PAOMBONG RIVER, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["binakod", "masukol"],
+    "status": "finished",
+    "cost": 117940985.85,
+    "started": "2019-11-02",
+    "finished": "2021-05-05",
+    "budgetYear": 2019,
+    "contractors": [
+      {
+        "name": "Newbig Four J Construction Inc."
+      }
+    ]
+  },
+  {
+    "id": "19C00035",
+    "title": "Bank protection (revetment) and flood control, Santa Cruz and Binakod",
+    "record": "LOCAL INFRASTRUCTURE PROGRAM-FLOOD CONTROL AND DRAINAGE-FLOOD CONTROL STRUCTURES/FACILITIES-CONSTRUCTION OF STA. CRUZ-BINAKOD RIVER REVETMENT AND FLOOD CONTROL AT PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["binakod", "santa-cruz"],
+    "status": "finished",
+    "cost": 98079170.69,
+    "started": "2019-10-22",
+    "finished": "2021-04-19",
+    "budgetYear": 2019,
+    "contractors": [
+      {
+        "name": "Justbilt Builders"
+      }
+    ]
+  },
+  {
+    "id": "19C00038",
+    "title": "Seawall on the Paombong River, Santo Niño, Santo Rosario, Pinalagdan and San Isidro I",
+    "record": "LOCAL INFRASTRUCTURE PROGRAM-FLOOD CONTROL AND DRAINAGE-FLOOD CONTROL STRUCTURES/FACILITIES-CONSTRUCTION OF SEAWALL AND REHABILITATION OF STO. NINO-STO. ROSARIO-PINALAGDAN-SAN ISIDRO 1, PAOMBONG RIVER, PAOMBONG, BULACAN, PROVINCE OF BULACAN",
+    "type": "flood-control",
+    "barangays": ["pinalagdan", "san-isidro-i", "santo-nino", "santo-rosario"],
+    "status": "finished",
+    "cost": 29699721.07,
+    "started": "2019-12-13",
+    "finished": "2020-04-10",
+    "budgetYear": 2019,
+    "contractors": [
+      {
+        "name": "Newbig Four J Construction Inc."
+      }
+    ]
+  },
+  {
+    "id": "19CC0031",
+    "title": "Pedestrian bridge, San Roque",
+    "record": "CONSTRUCTION/IMPROVEMENT OF PEDESTRIAN BRIDGE BRGY. SAN ROQUE, PAOMBONG, BULACAN",
+    "type": "bridges",
+    "barangays": ["san-roque"],
+    "status": "finished",
+    "cost": 1890799.05,
+    "started": "2019-05-27",
+    "finished": "2019-07-25",
+    "budgetYear": 2019,
+    "contractors": [
+      {
+        "name": "St. Matthew Gen. Contractor & Development Corp.",
+        "revoked": true
+      }
+    ]
+  },
+  {
+    "id": "19CC0034",
+    "title": "Bank protection (revetment), Santo Niño",
+    "record": "CONSTRUCTION OF REVETMENT AT STO. NINO, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["santo-nino"],
+    "status": "finished",
+    "cost": 23274946.03,
+    "started": "2019-05-27",
+    "finished": "2019-12-22",
+    "budgetYear": 2019,
+    "contractors": [
+      {
+        "name": "St. Matthew Gen. Contractor & Development Corp.",
+        "revoked": true
+      }
+    ]
+  },
+  {
+    "id": "19CC0036",
+    "title": "Bank protection (revetment) and flood control, Santa Cruz and Binakod",
+    "record": "CONSTRUCTION OF STA. CRUZ-BINAKOD RIVER REVETMENT AND FLOOD CONTROL PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["binakod", "santa-cruz"],
+    "status": "finished",
+    "cost": 27929857.42,
+    "started": "2019-05-27",
+    "finished": "2020-01-21",
+    "budgetYear": 2019,
+    "contractors": [
+      {
+        "name": "St. Matthew Gen. Contractor & Development Corp.",
+        "revoked": true
+      }
+    ]
+  },
+  {
+    "id": "19CC0213",
+    "title": "Barangay hall repair, Poblacion",
+    "record": "REPAIR/REHABILITATION OF MULTI-PURPOSE BUILDING (BARANGAY HALL) BRGY. POBLACION, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["poblacion"],
+    "status": "finished",
+    "cost": 1930130.52,
+    "started": "2019-06-25",
+    "finished": "2019-08-31",
+    "budgetYear": 2019,
+    "contractors": [
+      {
+        "name": "St. Matthew Gen. Contractor & Development Corp.",
+        "revoked": true
+      }
+    ]
+  },
+  {
+    "id": "19CC0216",
+    "title": "Barangay hall repair, Kapitangan",
+    "record": "REPAIR/REHABILITATION OF MULTI-PURPOSE BUILDING (BARANGAY HALL) BRGY. KAPITANGAN, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["kapitangan"],
+    "status": "finished",
+    "cost": 1939990.12,
+    "started": "2019-07-23",
+    "finished": "2019-09-28",
+    "budgetYear": 2019,
+    "contractors": [
+      {
+        "name": "St. Matthew Gen. Contractor & Development Corp.",
+        "revoked": true
+      }
+    ]
+  },
+  {
+    "id": "19CC0249",
+    "title": "One-storey, four-classroom building, Santa Cruz National High School",
+    "record": "CONSTRUCTION OF ONE STOREY FOUR CLASSROOM - STA. CRUZ NATIONAL HIGH SCHOOL PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["santa-cruz"],
+    "status": "finished",
+    "cost": 6689725.11,
+    "started": "2019-10-08",
+    "finished": "2020-02-19",
+    "budgetYear": 2019,
+    "contractors": [
+      {
+        "name": "ESN Construction & Trading"
+      }
+    ]
+  },
+  {
+    "id": "20CC0009",
+    "title": "Bridge, San Roque",
+    "record": "CONSTRUCTION OF BRIDGE IN SAN ROQUE, PAOMBONG, BULACAN",
+    "type": "bridges",
+    "barangays": ["san-roque"],
+    "status": "finished",
+    "cost": 3890430.97,
+    "started": "2020-02-12",
+    "finished": "2020-06-10",
+    "budgetYear": 2020,
+    "contractors": [
+      {
+        "name": "Jorenz Builders Development Corp."
+      }
+    ]
+  },
+  {
+    "id": "20CC0022",
+    "title": "Road with drainage canal, Malumot",
+    "record": "CONSTRUCTION OF ROAD WITH DRAINAGE CANAL IN BRGY. MALUMOT, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["malumot"],
+    "status": "finished",
+    "cost": 1939070.51,
+    "started": "2020-02-12",
+    "finished": "2020-04-11",
+    "budgetYear": 2020,
+    "contractors": [
+      {
+        "name": "B.R. Ramos Construction"
+      }
+    ]
+  },
+  {
+    "id": "20CC0023",
+    "title": "Barangay road repair, Purok 3 and 4, San Jose",
+    "record": "REHABILITATION OF BARANGAY ROAD AT PUROK 3 & 4 SAN JOSE, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["san-jose"],
+    "status": "finished",
+    "cost": 1938937.37,
+    "started": "2020-02-12",
+    "finished": "2020-04-11",
+    "budgetYear": 2020,
+    "contractors": [
+      {
+        "name": "ESN Construction & Trading"
+      }
+    ]
+  },
+  {
+    "id": "20CC0108",
+    "title": "Bank protection (revetment), barangay not named",
+    "record": "CONSTRUCTION OF REVETMENT AT PAOMBONG, PROVINCE OF BULACAN PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": [],
+    "status": "finished",
+    "cost": 84459341.54,
+    "started": "2020-02-24",
+    "finished": "2020-12-19",
+    "budgetYear": 2020,
+    "contractors": [
+      {
+        "name": "J. Simeon Construction"
+      }
+    ]
+  },
+  {
+    "id": "20CC0120",
+    "title": "Road, Santo Rosario",
+    "record": "CONSTRUCTION OF ROAD STO. ROSARIO, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["santo-rosario"],
+    "status": "finished",
+    "cost": 1978489.41,
+    "started": "2020-10-08",
+    "finished": "2020-12-03",
+    "budgetYear": 2020,
+    "contractors": [
+      {
+        "name": "Triple O Builders"
+      }
+    ]
+  },
+  {
+    "id": "20CC0141",
+    "title": "Bank protection (revetment), Santo Niño",
+    "record": "CONSTRUCTION OF REVETMENT, BRGY. STO. NINO, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["santo-nino"],
+    "status": "finished",
+    "cost": 19390638.96,
+    "started": "2020-11-26",
+    "finished": "2021-06-23",
+    "budgetYear": 2020,
+    "contractors": [
+      {
+        "name": "JCW Construction"
+      }
+    ]
+  },
+  {
+    "id": "20CC0226",
+    "title": "Senior citizens' office, San Vicente",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING (SENIOR CITIZEN OFFICE) BRGY. SAN VICENTE, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-vicente"],
+    "status": "finished",
+    "cost": 1940296.99,
+    "started": "2020-10-09",
+    "finished": "2021-01-06",
+    "budgetYear": 2020,
+    "contractors": [
+      {
+        "name": "Great Pacific Builders and Gen. Contractor Inc.",
+        "revoked": true
+      }
+    ]
+  },
+  {
+    "id": "20CC0230",
+    "title": "Multi-purpose building, Poblacion",
+    "record": "CONSTRUCTION AND/OR REPAIR/REHABILITATION OF MULTI-PURPOSE BUILDING, BRGY. POBLACION, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["poblacion"],
+    "status": "finished",
+    "cost": 2910543.9,
+    "started": "2020-10-09",
+    "finished": "2021-04-05",
+    "budgetYear": 2020,
+    "contractors": [
+      {
+        "name": "RVR3 Construction Supply and Services"
+      }
+    ]
+  },
+  {
+    "id": "21CC0048",
+    "title": "Barangay hall repair, Santa Cruz",
+    "record": "REHABILITATION OF MULTI-PURPOSE BUILDING (BARANGAY HALL) AT BARANGAY STA. CRUZ, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["santa-cruz"],
+    "status": "finished",
+    "cost": 1937715.49,
+    "started": "2021-02-04",
+    "finished": "2021-04-14",
+    "budgetYear": 2021,
+    "contractors": [
+      {
+        "name": "F.R. Mapilisan Construction"
+      }
+    ]
+  },
+  {
+    "id": "21CC0051",
+    "title": "Day care center repair, San Jose",
+    "record": "REHABILITATION OF MULTI-PURPOSE BUILDING (DAY CARE CENTER) AT BARANGAY SAN JOSE, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-jose"],
+    "status": "finished",
+    "cost": 1933853.13,
+    "started": "2021-02-04",
+    "finished": "2021-05-04",
+    "budgetYear": 2021,
+    "contractors": [
+      {
+        "name": "Carl Josh Builders"
+      }
+    ]
+  },
+  {
+    "id": "21CC0115",
+    "title": "Covered court, Binakod",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING (COVERED COURT) AT BARANGAY BINACOD, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["binakod"],
+    "status": "finished",
+    "cost": 3874756.21,
+    "started": "2021-02-18",
+    "finished": "2022-08-21",
+    "budgetYear": 2021,
+    "contractors": [
+      {
+        "name": "F.R. Mapilisan Construction"
+      }
+    ]
+  },
+  {
+    "id": "21CC0116",
+    "title": "Drainage canal repair, Poblacion",
+    "record": "REHABILITATION OF DRAINAGE CANAL AT BARANGAY POBLACION, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["poblacion"],
+    "status": "finished",
+    "cost": 1935128.77,
+    "started": "2021-02-18",
+    "finished": "2021-05-18",
+    "budgetYear": 2021,
+    "contractors": [
+      {
+        "name": "JCL Builders"
+      }
+    ]
+  },
+  {
+    "id": "21CC0118",
+    "title": "Road concreting, San Isidro II",
+    "record": "CONCRETING OF ROAD AT BARANGAY SAN ISIDRO II, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["san-isidro-ii"],
+    "status": "finished",
+    "cost": 1934441.54,
+    "started": "2021-02-18",
+    "finished": "2021-05-18",
+    "budgetYear": 2021,
+    "contractors": [
+      {
+        "name": "Carl Josh Builders"
+      }
+    ]
+  },
+  {
+    "id": "21CC0126",
+    "title": "Flood control on the Angat River and its tributaries, Santo Niño",
+    "record": "CONSTRUCTION OF ANGAT RIVER FLOOD CONTROL STRUCTURE AND ITS TRIBUTARIES AT STO. NINO, STA. 00+445 - STA. 00+641, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["santo-nino"],
+    "status": "finished",
+    "cost": 24499443.85,
+    "started": "2022-01-14",
+    "finished": "2022-08-11",
+    "budgetYear": 2021,
+    "contractors": [
+      {
+        "name": "Star William Construction"
+      }
+    ]
+  },
+  {
+    "id": "21CC0134",
+    "title": "Road repair, San Vicente",
+    "record": "REHABILITATION OF ROAD AT BARANGAY SAN VICENTE, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["san-vicente"],
+    "status": "finished",
+    "cost": 1938126.69,
+    "started": "2021-02-23",
+    "finished": "2021-05-23",
+    "budgetYear": 2021,
+    "contractors": [
+      {
+        "name": "JCL Builders"
+      }
+    ]
+  },
+  {
+    "id": "21CC0140",
+    "title": "Covered court, Malumot",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING (COVERED COURT) AT BARANGAY MALUMOT, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["malumot"],
+    "status": "finished",
+    "cost": 3881017.45,
+    "started": "2021-02-23",
+    "finished": "2021-09-20",
+    "budgetYear": 2021,
+    "contractors": [
+      {
+        "name": "RVR3 Construction Supply and Services"
+      }
+    ]
+  },
+  {
+    "id": "21CC0217",
+    "title": "Municipal slaughterhouse, San Isidro II",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING (MUNICIPAL SLAUGHTERHOUSE), MRF COMPOUND, SAN ISIDRO II, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-isidro-ii"],
+    "status": "finished",
+    "cost": 9899822.24,
+    "started": "2021-03-17",
+    "finished": "2021-12-11",
+    "budgetYear": 2021,
+    "contractors": [
+      {
+        "name": "JCL Builders"
+      }
+    ]
+  },
+  {
+    "id": "21CC0274",
+    "title": "River and creek flood control, San Jose",
+    "record": "IMPROVEMENT OF MAJOR RIVER SYSTEM AND CREEK WITH FLOOD CONTROL STRUCTURE ALONG BARANGAY SAN JOSE, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["san-jose"],
+    "status": "finished",
+    "cost": 29699383.26,
+    "started": "2021-11-24",
+    "finished": "2022-05-22",
+    "budgetYear": 2021,
+    "contractors": [
+      {
+        "name": "RVR3 Construction Supply and Services"
+      }
+    ]
+  },
+  {
+    "id": "21CC0285",
+    "title": "Multi-purpose hall, Pinalagdan",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING (MULTI-PURPOSE HALL) AT BARANGAY PINALAGDAN, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["pinalagdan"],
+    "status": "finished",
+    "cost": 1937952.91,
+    "started": "2021-07-02",
+    "finished": "2021-09-29",
+    "budgetYear": 2021,
+    "contractors": [
+      {
+        "name": "RVR3 Construction Supply and Services"
+      }
+    ]
+  },
+  {
+    "id": "21CC0288",
+    "title": "Farm-to-market road, San Isidro II",
+    "record": "CONCRETING OF BRGY. SAN ISIDRO II FMR, BRGY. SAN ISIDRO II, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["san-isidro-ii"],
+    "status": "finished",
+    "cost": 12437216.92,
+    "started": "2021-07-16",
+    "finished": "2022-02-11",
+    "budgetYear": 2021,
+    "contractors": [
+      {
+        "name": "JCL Builders"
+      }
+    ]
+  },
+  {
+    "id": "22CC0057",
+    "title": "River protection, Malumot",
+    "record": "CONSTRUCTION OF RIVER PROTECTION - MALUMOT, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["malumot"],
+    "status": "finished",
+    "cost": 44099245.32,
+    "started": "2022-01-28",
+    "finished": "2022-09-24",
+    "budgetYear": 2022,
+    "contractors": [
+      {
+        "name": "J. Simeon Construction"
+      }
+    ]
+  },
+  {
+    "id": "22CC0204",
+    "title": "Multi-purpose building, San Isidro II",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING, BARANGAY SAN ISIDRO II, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-isidro-ii"],
+    "status": "finished",
+    "cost": 9602880.65,
+    "started": "2022-04-05",
+    "finished": "2022-10-01",
+    "budgetYear": 2022,
+    "contractors": [
+      {
+        "name": "SAMJS Construction Services"
+      }
+    ]
+  },
+  {
+    "id": "23CC0006",
+    "title": "Flood control, Santo Rosario",
+    "record": "CONSTRUCTION OF FLOOD MITIGATION STRUCTURES ALONG BARANGAY STO. ROSARIO, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["santo-rosario"],
+    "status": "finished",
+    "cost": 48999664.71,
+    "started": "2023-03-21",
+    "finished": "2023-11-15",
+    "budgetYear": 2023,
+    "contractors": [
+      {
+        "name": "YPR Gen. Contractor and Construction Supply Inc.",
+        "revoked": true
+      }
+    ]
+  },
+  {
+    "id": "23CC0015",
+    "title": "Covered court, San Jose",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING (COVERED COURT) AT BARANGAY SAN JOSE, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-jose"],
+    "status": "finished",
+    "cost": 6927768.11,
+    "started": "2023-02-06",
+    "finished": "2023-08-08",
+    "budgetYear": 2023,
+    "contractors": [
+      {
+        "name": "Micharian Builders and Trading"
+      }
+    ]
+  },
+  {
+    "id": "23CC0026",
+    "title": "Covered court, Kapitangan",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING (COVERED COURT) AT BARANGAY KAPITANGAN, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["kapitangan"],
+    "status": "finished",
+    "cost": 6929887.37,
+    "started": "2023-02-06",
+    "finished": "2023-07-05",
+    "budgetYear": 2023,
+    "contractors": [
+      {
+        "name": "Don G 227 Construction"
+      }
+    ]
+  },
+  {
+    "id": "23CC0121",
+    "title": "Bank protection (revetment), San Jose",
+    "record": "CONSTRUCTION OF REVETMENT AT SAN JOSE, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["san-jose"],
+    "status": "finished",
+    "cost": 28949739.38,
+    "started": "2023-02-13",
+    "finished": "2023-05-29",
+    "budgetYear": 2023,
+    "contractors": [
+      {
+        "name": "El Kapitan Construction Services"
+      }
+    ]
+  },
+  {
+    "id": "23CC0202",
+    "title": "Bank protection (revetment), Sitio Pulo, San Roque",
+    "record": "CONSTRUCTION OF REVETMENT (CONCRETE SLOPE) AT SITIO PULO, SAN ROQUE, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["san-roque"],
+    "status": "finished",
+    "cost": 14847428.18,
+    "started": "2023-03-27",
+    "finished": "2023-11-21",
+    "budgetYear": 2023,
+    "contractors": [
+      {
+        "name": "SYMS Construction Trading"
+      }
+    ]
+  },
+  {
+    "id": "23CC0259",
+    "title": "Road improvement, San Isidro II",
+    "record": "CONSTRUCTION/IMPROVEMENT OF ROAD AT SAN ISIDRO II, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["san-isidro-ii"],
+    "status": "finished",
+    "cost": 4925170.37,
+    "started": "2023-03-27",
+    "finished": "2023-07-04",
+    "budgetYear": 2023,
+    "contractors": [
+      {
+        "name": "Micharian Builders and Trading"
+      }
+    ]
+  },
+  {
+    "id": "23CC0272",
+    "title": "Multi-purpose building, Masukol",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING BARANGAY MASUKOL, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["masukol"],
+    "status": "finished",
+    "cost": 14848801.47,
+    "started": "2023-04-03",
+    "finished": "2023-08-30",
+    "budgetYear": 2023,
+    "contractors": [
+      {
+        "name": "Micharian Builders and Trading"
+      }
+    ]
+  },
+  {
+    "id": "23CC0289",
+    "title": "Road and drainage upgrade, Santo Rosario",
+    "record": "UPGRADING OF ROAD INCLUDING DRAINAGE AT BARANGAY STO. ROSARIO, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["santo-rosario"],
+    "status": "finished",
+    "cost": 11879037.89,
+    "started": "2023-03-27",
+    "finished": "2023-10-22",
+    "budgetYear": 2023,
+    "contractors": [
+      {
+        "name": "PTM Development Corp."
+      }
+    ]
+  },
+  {
+    "id": "23CC0353",
+    "title": "Multi-purpose building, San Roque",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING AT BARANGAY SAN ROQUE, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-roque"],
+    "status": "finished",
+    "cost": 19799923.14,
+    "started": "2023-04-03",
+    "finished": "2023-10-29",
+    "budgetYear": 2023,
+    "contractors": [
+      {
+        "name": "SYMS Construction Trading"
+      }
+    ]
+  },
+  {
+    "id": "23CC0598",
+    "title": "Solar water system, barangay not named",
+    "record": "CONSTRUCTION OF SOLAR WATER SYSTEM, PAOMBONG, BULACAN",
+    "type": "water",
+    "barangays": [],
+    "status": "finished",
+    "cost": 9796599.6,
+    "started": "2024-07-12",
+    "finished": "2024-11-25",
+    "budgetYear": 2023,
+    "contractors": [
+      {
+        "name": "Christine Ara Construction Services"
+      }
+    ]
+  },
+  {
+    "id": "24CC0096",
+    "title": "Road improvement, Pinalagdan",
+    "record": "IMPROVEMENT OF ROAD AT BARANGAY PINALAGDAN, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["pinalagdan"],
+    "status": "finished",
+    "cost": 4849519.26,
+    "started": "2024-03-01",
+    "finished": "2024-04-29",
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "Christine Ara Construction Services"
+      }
+    ]
+  },
+  {
+    "id": "24CC0097",
+    "title": "Road, Kapitangan",
+    "record": "CONSTRUCTION OF ROAD AT BARANGAY KAPITANGAN, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["kapitangan"],
+    "status": "finished",
+    "cost": 4849682.87,
+    "started": "2024-03-01",
+    "finished": "2024-04-29",
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "Christine Ara Construction Services"
+      }
+    ]
+  },
+  {
+    "id": "24CC0098",
+    "title": "Road repair, Malumot",
+    "record": "REHABILITATION OF ROAD AT BARANGAY MALUMOT, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["malumot"],
+    "status": "finished",
+    "cost": 5938240.39,
+    "started": "2024-03-01",
+    "finished": "2024-04-29",
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "Christine Ara Construction Services"
+      }
+    ]
+  },
+  {
+    "id": "24CC0123",
+    "title": "Multi-purpose building, Santo Rosario",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING BARANGAY SANTO ROSARIO, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["santo-rosario"],
+    "status": "finished",
+    "cost": 19775103.71,
+    "started": "2024-03-20",
+    "finished": "2024-09-15",
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "Christine Ara Construction Services"
+      }
+    ]
+  },
+  {
+    "id": "24CC0323",
+    "title": "Multi-purpose building, San Isidro II",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING AT BARANGAY SAN ISIDRO II, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-isidro-ii"],
+    "status": "finished",
+    "cost": 10887844.22,
+    "started": "2024-04-18",
+    "finished": "2024-09-13",
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "SAMJS Construction Services"
+      }
+    ]
+  },
+  {
+    "id": "24CC0334",
+    "title": "Road repair, Santo Niño",
+    "record": "REHABILITATION OF ROAD, BRGY. STO. NIÑO, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["santo-nino"],
+    "status": "finished",
+    "cost": 9897551.64,
+    "started": "2024-04-18",
+    "finished": "2024-10-14",
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "Toughbilt Construction & Trading, Inc."
+      }
+    ]
+  },
+  {
+    "id": "24CC0337",
+    "title": "Roads in San Isidro II and in San Pedro, Hagonoy",
+    "record": "CONSTRUCTION AND IMPROVEMENT OF INTERJURISDICTIONAL ROADS AT BARANGAY SAN ISIDRO II, PAOMBONG AND BARANGAY SAN PEDRO, HAGONOY, BULACAN",
+    "type": "roads",
+    "barangays": ["san-isidro-ii"],
+    "status": "finished",
+    "cost": 14690133.62,
+    "started": "2024-07-24",
+    "finished": "2024-11-20",
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "Hanzgrace Construction and Trading Corp."
+      }
+    ],
+    "shared": true
+  },
+  {
+    "id": "24CC0352",
+    "title": "Road, Santa Cruz",
+    "record": "CONSTRUCTION OF ROAD AT BARANGAY STA. CRUZ, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["santa-cruz"],
+    "status": "finished",
+    "cost": 4897334.34,
+    "started": "2024-04-18",
+    "finished": "2024-06-16",
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "Toughbilt Construction & Trading, Inc."
+      }
+    ]
+  },
+  {
+    "id": "24CC0353",
+    "title": "Road, San Vicente",
+    "record": "CONSTRUCTION OF ROAD AT BARANGAY SAN VICENTE, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["san-vicente"],
+    "status": "under-way",
+    "cost": 6797985.74,
+    "started": "2024-04-18",
+    "finished": null,
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "Micharian Builders and Trading"
+      }
+    ],
+    "progress": 100
+  },
+  {
+    "id": "24CC0354",
+    "title": "Road, San Jose",
+    "record": "CONSTRUCTION OF ROAD AT BARANGAY SAN JOSE, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["san-jose"],
+    "status": "finished",
+    "cost": 6929505.03,
+    "started": "2024-04-18",
+    "finished": "2024-06-16",
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "Toughbilt Construction & Trading, Inc."
+      }
+    ]
+  },
+  {
+    "id": "24CC0358",
+    "title": "Bank protection (revetment), San Jose",
+    "record": "CONSTRUCTION OF REVETMENT AT BARANGAY SAN JOSE, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["san-jose"],
+    "status": "finished",
+    "cost": 26533190.34,
+    "started": "2024-04-18",
+    "finished": "2024-08-16",
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "Toughbilt Construction & Trading, Inc."
+      }
+    ]
+  },
+  {
+    "id": "24CC0379",
+    "title": "Covered court completion, Kapitangan",
+    "record": "CONSTRUCTION (COMPLETION) OF MULTI-PURPOSE BUILDING (COVERED COURT), BARANGAY KAPITANGAN, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["kapitangan"],
+    "status": "finished",
+    "cost": 14849713.45,
+    "started": "2024-06-11",
+    "finished": "2024-12-07",
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "Don G 227 Construction"
+      }
+    ]
+  },
+  {
+    "id": "24CC0387",
+    "title": "Multi-purpose building, Polytechnic University of the Philippines, San Roque",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING, POLYTECHNIC UNIVERSITY OF THE PHILIPPINES, BRGY. SAN ROQUE, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-roque"],
+    "status": "finished",
+    "cost": 39599991.79,
+    "started": "2024-04-23",
+    "finished": "2025-02-16",
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "Industrial Controls Corporation (ICC)"
+      }
+    ]
+  },
+  {
+    "id": "24CC0407",
+    "title": "Road, Kapitangan",
+    "record": "CONSTRUCTION OF ROAD, BRGY. KAPITANGAN, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["kapitangan"],
+    "status": "finished",
+    "cost": 39598263.75,
+    "started": "2024-04-25",
+    "finished": "2024-10-21",
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "Elite General Contractor and Development Corp."
+      }
+    ]
+  },
+  {
+    "id": "24CC0445",
+    "title": "Multi-purpose building, San Isidro II",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING, BARANGAY SAN ISIDRO II, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-isidro-ii"],
+    "status": "finished",
+    "cost": 19799100.93,
+    "started": "2024-05-21",
+    "finished": "2024-11-16",
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "AESIC Construction"
+      }
+    ]
+  },
+  {
+    "id": "24CC0478",
+    "title": "Farm-to-market road, San Jose",
+    "record": "CONCRETING OF BRGY. SAN JOSE FMR, BRGY. SAN JOSE, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["san-jose"],
+    "status": "finished",
+    "cost": 14750629.61,
+    "started": "2024-05-28",
+    "finished": "2024-11-23",
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "RVR3 Construction Supply and Services"
+      }
+    ]
+  },
+  {
+    "id": "24CC0492",
+    "title": "Ople Road repair, Malolos and Paombong",
+    "record": "ROAD REHABILITATION OF OPLE ROAD LEADING TO BARASOAIN CHURCH, CITY OF MALOLOS AND PAOMBONG SECTION, CITY OF MALOLOS AND PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": [],
+    "status": "under-way",
+    "cost": 92639100.65,
+    "started": "2024-08-29",
+    "finished": null,
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "C.T. Leoncio Construction & Trading"
+      },
+      {
+        "name": "SYMS Construction Trading"
+      }
+    ],
+    "progress": 68,
+    "shared": true
+  },
+  {
+    "id": "24CC0551",
+    "title": "Blas Ople Road extension, Paombong and Malolos",
+    "record": "IMPROVEMENT OF BLAS OPLE ROAD EXTENSION, MUNICIPALITY OF PAOMBONG-MALOLOS CITY, BULACAN",
+    "type": "roads",
+    "barangays": [],
+    "status": "under-way",
+    "cost": 48114304.23,
+    "started": "2024-08-29",
+    "finished": null,
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "C.T. Leoncio Construction & Trading"
+      },
+      {
+        "name": "Toughbilt Construction & Trading, Inc."
+      }
+    ],
+    "progress": 0,
+    "shared": true
+  },
+  {
+    "id": "24CC0563",
+    "title": "Rainwater collectors in public facilities, Calumpit, Hagonoy and Paombong",
+    "record": "RAINWATER COLLECTORS IN PUBLIC FACILITIES, CALUMPIT, HAGONOY AND PAOMBONG, BULACAN",
+    "type": "water",
+    "barangays": [],
+    "status": "not-awarded",
+    "cost": null,
+    "started": null,
+    "finished": null,
+    "budgetYear": 2024,
+    "contractors": [],
+    "shared": true
+  },
+  {
+    "id": "24CC0568",
+    "title": "Four-storey, eight-classroom building, San Roque National High School",
+    "record": "CONSTRUCTION OF 4STY8CL, SAN ROQUE NATIONAL HS, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-roque"],
+    "status": "under-way",
+    "cost": 40329238.96,
+    "started": "2024-12-17",
+    "finished": null,
+    "budgetYear": 2024,
+    "contractors": [
+      {
+        "name": "C.T. Leoncio Construction & Trading"
+      }
+    ],
+    "progress": 58
+  },
+  {
+    "id": "24CC0570",
+    "title": "Malolos-Paombong-Hagonoy bypass road",
+    "record": "CONSTRUCTION OF MALOLOS-PAOMBONG-HAGONOY BY-PASS ROAD, BULACAN",
+    "type": "roads",
+    "barangays": [],
+    "status": "not-awarded",
+    "cost": null,
+    "started": null,
+    "finished": null,
+    "budgetYear": 2024,
+    "contractors": [],
+    "shared": true
+  },
+  {
+    "id": "24CC0572",
+    "title": "Flood control repair, Masukol",
+    "record": "REPAIR/REHABILITATION/IMPROVEMENT OF FLOOD CONTROL STRUCTURES, BARANGAY MASUKOL, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["masukol"],
+    "status": "not-awarded",
+    "cost": null,
+    "started": null,
+    "finished": null,
+    "budgetYear": 2024,
+    "contractors": []
+  },
+  {
+    "id": "25CC0217",
+    "title": "Malolos-Paombong-Hagonoy-Calumpit Road repair, phase 2",
+    "record": "REHABILITATION OF MALOLOS-PAOMBONG-HAGONOY-CALUMPIT ROAD (PHASE II), BULACAN",
+    "type": "roads",
+    "barangays": [],
+    "status": "finished",
+    "cost": 38023635.33,
+    "started": "2025-03-21",
+    "finished": "2025-05-20",
+    "budgetYear": 2025,
+    "contractors": [
+      {
+        "name": "SYMS Construction Trading"
+      }
+    ],
+    "shared": true
+  },
+  {
+    "id": "25CC0221",
+    "title": "Bank protection (revetment), Masukol",
+    "record": "CONSTRUCTION OF REVETMENT AT BARANGAY MASUKOL, PAOMBONG, BULACAN",
+    "type": "flood-control",
+    "barangays": ["masukol"],
+    "status": "under-way",
+    "cost": 37690759.88,
+    "started": "2025-03-21",
+    "finished": null,
+    "budgetYear": 2025,
+    "contractors": [
+      {
+        "name": "Micharian Builders and Trading"
+      }
+    ],
+    "progress": 69
+  },
+  {
+    "id": "25CC0291",
+    "title": "Multi-purpose building, Poblacion",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING AT BARANGAY POBLACION, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["poblacion"],
+    "status": "under-way",
+    "cost": 4848150.74,
+    "started": "2025-03-21",
+    "finished": null,
+    "budgetYear": 2025,
+    "contractors": [
+      {
+        "name": "Christine Ara Construction Services"
+      }
+    ],
+    "progress": 75
+  },
+  {
+    "id": "25CC0294",
+    "title": "Road, Kapitangan",
+    "record": "CONSTRUCTION OF ROAD AT BARANGAY KAPITANGAN, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["kapitangan"],
+    "status": "under-way",
+    "cost": 38017371.71,
+    "started": "2025-05-23",
+    "finished": null,
+    "budgetYear": 2025,
+    "contractors": [
+      {
+        "name": "RVR3 Construction Supply and Services"
+      }
+    ],
+    "progress": 47
+  },
+  {
+    "id": "25CC0400",
+    "title": "Multi-purpose building, Polytechnic University of the Philippines, San Roque",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING AT PUP PAOMBONG CAMPUS, SAN ROQUE, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-roque"],
+    "status": "under-way",
+    "cost": 57023709.08,
+    "started": "2025-05-23",
+    "finished": null,
+    "budgetYear": 2025,
+    "contractors": [
+      {
+        "name": "SYMS Construction Trading"
+      }
+    ],
+    "progress": 8
+  },
+  {
+    "id": "25CC0423",
+    "title": "Malolos-Paombong-Hagonoy-Calumpit Road repair",
+    "record": "REHABILITATION OF MALOLOS-PAOMBONG-HAGONOY-CALUMPIT-PROVINCIAL ROAD - BULACAN",
+    "type": "roads",
+    "barangays": [],
+    "status": "not-started",
+    "cost": 9684648.5,
+    "started": null,
+    "finished": null,
+    "budgetYear": 2025,
+    "contractors": [
+      {
+        "name": "Ma. Liza C. Austria Construction & Supply Corporation"
+      }
+    ],
+    "shared": true
+  },
+  {
+    "id": "25CC0453",
+    "title": "Sapang Camachile Road, Santo Rosario",
+    "record": "CONSTRUCTION OF SAPANG CAMACHILE ROAD, STO. ROSARIO, PAOMBONG, BULACAN",
+    "type": "roads",
+    "barangays": ["santo-rosario"],
+    "status": "not-started",
+    "cost": 24130947.27,
+    "started": null,
+    "finished": null,
+    "budgetYear": 2025,
+    "contractors": [
+      {
+        "name": "Christine Ara Construction Services"
+      }
+    ]
+  },
+  {
+    "id": "25CC0530",
+    "title": "Multi-purpose building, San Roque",
+    "record": "CONSTRUCTION OF MULTI-PURPOSE BUILDING AT BARANGAY SAN ROQUE, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["san-roque"],
+    "status": "not-started",
+    "cost": 9693877.75,
+    "started": null,
+    "finished": null,
+    "budgetYear": 2025,
+    "contractors": [
+      {
+        "name": "Christine Ara Construction Services"
+      }
+    ]
+  },
+  {
+    "id": "25CC0577",
+    "title": "One-storey, two-classroom building, Kapitangan National High School",
+    "record": "CONSTRUCTION OF 1 STOREY 2 CLASSROOMS, KAPITANGAN NHS, KAPITANGAN, PAOMBONG, BULACAN",
+    "type": "buildings",
+    "barangays": ["kapitangan"],
+    "status": "not-awarded",
+    "cost": null,
+    "started": null,
+    "finished": null,
+    "budgetYear": 2025,
+    "contractors": []
+  },
+  {
+    "id": "26CC0001",
+    "title": "Road repair, Kapitangan",
+    "record": "CONVERGENCE & SPECIAL SUPPORT PROG.-- SIPAG - ACCESS ROADS AND/OR BRIDGES FROM THE NAT'L ROADS LEADING TO MAJOR/STRATEGIC PUBLIC BLDG./FACILITIES-REHAB. OF ROAD AT BRGY. KAPITANGAN, PAOMBONG, BULACAN, STA. 0+000 - STA.0 + 207",
+    "type": "roads",
+    "barangays": ["kapitangan"],
+    "status": "not-awarded",
+    "cost": null,
+    "started": null,
+    "finished": null,
+    "budgetYear": 2026,
+    "contractors": []
+  },
+  {
+    "id": "26CC0029",
+    "title": "Road repair, Pinalagdan",
+    "record": "CSSP - BIP - ACCESS RD AND/OR BRIDGES FROM THE NAT'L ROADS LEADING TO MAJOR/ STRATEGIC PUBLIC BUILDINGS/ FACILITIES - REHABILITATION OF ROAD AT BARANGAY PINALAGDAN, PAOMBONG, BULACAN, STA. 0 + 000 - STA. 0 + 187.50 AND STA. 0 + 000 - STA. 0 + 097.50",
+    "type": "roads",
+    "barangays": ["pinalagdan"],
+    "status": "not-awarded",
+    "cost": null,
+    "started": null,
+    "finished": null,
+    "budgetYear": 2026,
+    "contractors": []
+  },
+  {
+    "id": "26CC0056",
+    "title": "Road repair, San Jose",
+    "record": "CSSP - BIP - ACCESS ROADS AND/OR BRIDGES FROM THE NATIONAL ROADS LEADING TO MAJOR/ STRATEGIC PUBLIC BUILDINGS/ FACILITIES - REHABILITATION OF ROAD AT BARANGAY SAN JOSE, PAOMBONG, BULACAN, STA. 0 + 000 - STA. 0 + 230.50",
+    "type": "roads",
+    "barangays": ["san-jose"],
+    "status": "not-awarded",
+    "cost": null,
+    "started": null,
+    "finished": null,
+    "budgetYear": 2026,
+    "contractors": []
+  },
+  {
+    "id": "26CC0083",
+    "title": "Road repair, Santo Rosario",
+    "record": "CSSP- BASIC INFRASTRUCTURE PROGRAM - BIP - ACCESS ROADS AND/OR BRIDGES FROM THE NATIONAL ROADS LEADING TO MAJOR/ STRATEGIC PUBLIC BUILDINGS/ FACILITIES - REHABILITATION OF ROAD AT BARANGAY STO. ROSARIO, PAOMBONG, BULACAN, STA. 0 + 000 - STA. 0 + 200",
+    "type": "roads",
+    "barangays": ["santo-rosario"],
+    "status": "not-awarded",
+    "cost": null,
+    "started": null,
+    "finished": null,
+    "budgetYear": 2026,
+    "contractors": []
+  },
+  {
+    "id": "26CC0086",
+    "title": "Road, San Isidro I",
+    "record": "CSSP-BASIC INFRASTRUCTURE PROGRAM - BIP - ACCESS ROADS AND/OR BRIDGES FROM THE NATIONAL ROADS LEADING TO MAJOR/ STRATEGIC PUBLIC BUILDINGS/ FACILITIES - CONSTRUCTION OF ROAD AT SAN ISIDRO I, PAOMBONG, BULACAN, STA. 0 + 000 - STA. 0 + 198",
+    "type": "roads",
+    "barangays": ["san-isidro-i"],
+    "status": "not-awarded",
+    "cost": null,
+    "started": null,
+    "finished": null,
+    "budgetYear": 2026,
+    "contractors": []
+  },
+  {
+    "id": "26CC0115",
+    "title": "Road repair, San Isidro II",
+    "record": "CSSP - BIP - ACCESS ROADS AND/OR BRIDGES FROM THE NATIONAL ROADS LEADING TO MAJOR/ STRATEGIC PUBLIC BUILDINGS/ FACILITIES - REHABILITATION OF ROAD AT BARANGAY SAN ISIDRO II, PAOMBONG, BULACAN, STA. 0 + 000 - STA. 0 + 112.50 AND STA. 0 + 000 - STA. 0 + 056",
+    "type": "roads",
+    "barangays": ["san-isidro-ii"],
+    "status": "not-awarded",
+    "cost": null,
+    "started": null,
+    "finished": null,
+    "budgetYear": 2026,
+    "contractors": []
+  }
+]

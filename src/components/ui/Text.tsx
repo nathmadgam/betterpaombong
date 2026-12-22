@@ -26,7 +26,7 @@ export function Text({
   return (
     <p
       className={cn(
-        'mb-2 max-w-[720px] font-sans leading-relaxed text-ed-ink-2',
+        'mb-2 max-w-[58ch] font-sans leading-relaxed text-ed-ink-2',
         sizes[size],
         transforms[transform],
         className

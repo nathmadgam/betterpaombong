@@ -22,3 +22,9 @@ export const LANGUAGES: Record<LanguageType, LanguageInfo> = {
 };
 
 export const DEFAULT_LANGUAGE: LanguageType = 'en';
+
+/**
+ * The languages people can choose. List one here once it has a translation in
+ * public/locales/<code>/common.json. With only one, no menu is shown.
+ */
+export const TRANSLATED_LANGUAGES: LanguageType[] = ['en'];

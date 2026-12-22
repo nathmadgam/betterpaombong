@@ -6,7 +6,7 @@ Better Paombong is a volunteer project listed in the [BetterGov.ph LGU Directory
 
 ## About Paombong
 
-Paombong is a coastal municipality in Bulacan, Central Luzon, on Manila Bay. It has 14 barangays and a population of 55,696 (2020 Census). The town is known for nipa vinegar, fish sauce, salt and aquaculture.
+Paombong is a coastal municipality in Bulacan, Central Luzon, on Manila Bay. It has 14 barangays and a population of 58,453 (2024 Census). The 2024 counts by barangay are not published in full, so the table shows 2020, when the total was 55,696. The town is known for nipa vinegar, fish sauce, salt and aquaculture.
 
 | Barangay | Population (2020) |
 |---|---|
@@ -38,7 +38,7 @@ npm run dev
 
 Then open http://localhost:5173.
 
-Site content lives in `content/` (Markdown and YAML) and `src/data/`. See [CONTENT-MANAGEMENT.md](CONTENT-MANAGEMENT.md) for how to edit pages without touching code.
+Site content lives in `content/` (Markdown and YAML) and `src/data/` (hotlines, menus, public works, barangay and census figures). See [CONTENT-MANAGEMENT.md](CONTENT-MANAGEMENT.md) for how to edit pages without touching code.
 
 ## Contributing
 
@@ -47,3 +47,5 @@ Many service pages are still placeholders. If you know how a service works in Pa
 ## Credits
 
 Built on the [Better Local Gov](https://github.com/iyanski/betterlocalgov) starter kit by the BetterGov.ph community. Released under [CC0 1.0](LICENSE).
+
+The barangay outlines in `src/data/barangays.ts` are not CC0. They come from NAMRIA and the Philippine Statistics Authority through [OCHA](https://data.humdata.org/dataset/cod-ab-phl), under [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/), as simplified in [philippines-json-maps](https://github.com/faeldon/philippines-json-maps).

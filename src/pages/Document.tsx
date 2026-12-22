@@ -1,18 +1,19 @@
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
-import { Heading } from '../components/ui/Heading';
 import { Text } from '../components/ui/Text';
 import Notice from '../components/ui/Notice';
+import PageHeader from '../components/sections/PageHeader';
 import PageList from '../components/sections/PageList';
 import { useParams } from 'react-router';
 import { Fragment, useEffect, useMemo, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
   loadMarkdownContent,
   loadPageContent,
   type MarkdownContent,
 } from '../lib/markdownLoader';
+import linkPhoneNumbers from '../lib/linkPhoneNumbers';
 import { createMarkdownComponents } from '../lib/markdownComponents';
 import { getTypographyTheme } from '../lib/typographyThemes';
 import {
@@ -44,6 +45,12 @@ interface DocumentProps {
   theme?: string;
   categoryType?: 'service' | 'government';
 }
+
+const remarkPlugins = [remarkGfm, linkPhoneNumbers];
+
+/** Phone links are safe to keep, but react-markdown drops them on its own. */
+const keepPhoneLinks = (url: string) =>
+  url.startsWith('tel:') ? url : defaultUrlTransform(url);
 
 export default function Document({
   theme: initialTheme = 'default',
@@ -118,7 +125,7 @@ export default function Document({
               href: `${sectionHref}/${category}`,
             },
             {
-              label: documentSlug,
+              label: index.title ?? humanize(documentSlug),
               href: `${sectionHref}/${category}/${documentSlug}`,
             },
           ]);
@@ -194,16 +201,12 @@ export default function Document({
           description={nestedIndex.description}
           keywords={`${documentSlug}, government services, local government`}
         />
+        <PageHeader
+          title={nestedIndex.title ?? humanize(documentSlug ?? '')}
+          description={nestedIndex.description}
+          breadcrumbs={breadcrumbs}
+        />
         <Section>
-          <Breadcrumbs className="mb-8" items={breadcrumbs} />
-          {(nestedIndex.title || nestedIndex.description) && (
-            <div className="mb-8">
-              {nestedIndex.title && <Heading>{nestedIndex.title}</Heading>}
-              {nestedIndex.description && (
-                <Text size="lg">{nestedIndex.description}</Text>
-              )}
-            </div>
-          )}
           <PageList pages={nestedIndex.pages} layout={nestedIndex.layout} />
           {nestedIndex.sources && nestedIndex.sources.length > 0 && (
             <Text className="mt-8 italic">
@@ -256,9 +259,10 @@ export default function Document({
               {title}
             </h1>
             {markdownContent.description && (
-              <div className="mt-5 max-w-[720px] text-lg leading-relaxed text-ed-ink-2 max-md:text-base">
+              <div className="mt-5 max-w-[58ch] text-lg leading-relaxed text-ed-ink-2 max-md:text-base">
                 <ReactMarkdown
-                  remarkPlugins={[remarkGfm]}
+                  remarkPlugins={remarkPlugins}
+                  urlTransform={keepPhoneLinks}
                   components={{
                     ...markdownComponents,
                     p: ({ children }) => <p>{children}</p>,
@@ -283,7 +287,8 @@ export default function Document({
           {showSidebar && <OnThisPage headings={headings} />}
           <article className="markdown-content min-w-0 max-w-[820px] [&>h2:first-child]:mt-0">
             <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
+              remarkPlugins={remarkPlugins}
+              urlTransform={keepPhoneLinks}
               components={markdownComponents}
             >
               {markdownContent.body}

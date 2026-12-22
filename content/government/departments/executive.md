@@ -1,10 +1,8 @@
-# Executive
+# Mayor and Vice Mayor
 
 The Mayor and Vice Mayor of the Municipality of {GOVERNMENT_NAME} for the 2025 to 2028 term.
 
 ---
-
-# Mayor and Vice Mayor
 
 The **Mayor** is the chief executive of the **Municipality of {GOVERNMENT_NAME}**. The Mayor is elected by residents in the **Philippine National and Local Elections**, held every three years, and is responsible for carrying out the programs, policies and ordinances approved by the **Sangguniang Bayan (Municipal Council)**.
 
@@ -16,21 +14,19 @@ The **current Vice Mayor is {VICE_MAYOR}**, who presides over the Sangguniang Ba
 
 ## Mayor of Paombong
 
-**{MAYOR}**
-Term: 2025 to 2028
+**{MAYOR}**, 2025 to 2028 term
 
 ---
 
 ## Vice Mayor of Paombong
 
-**{VICE_MAYOR}**
-Term: 2025 to 2028
+**{VICE_MAYOR}**, 2025 to 2028 term
 
 The Vice Mayor presides over sessions of the **Sangguniang Bayan** and serves as Acting Mayor when the Mayor is temporarily unable to perform official duties, as provided by the Local Government Code of 1991 (Republic Act No. 7160).
 
 ---
 
-# Invite the Mayor to Your Event
+## Invite the Mayor to Your Event
 
 Residents, schools and organizations may invite the Mayor to community activities by sending a formal letter to the **Office of the Mayor** with:
 
@@ -42,10 +38,9 @@ Residents, schools and organizations may invite the Mayor to community activitie
 
 ---
 
-# Contact the Mayor's Office
+## Contact the Mayor's Office
 
-**Office of the Mayor**
-2nd Floor, Main Building, Municipal Hall, Poblacion, Paombong, Bulacan 3001
+**Office of the Mayor:** 2nd Floor, Main Building, Municipal Hall, Poblacion, Paombong, Bulacan 3001
 
 **Telephone:** (044) 794-0052 (municipal website) or (044) 760-5044 (provincial website)
 

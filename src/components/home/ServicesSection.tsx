@@ -1,27 +1,20 @@
-import Section from '../ui/Section';
-import SectionHeader from '../ui/SectionHeader';
-import CategoryGrid, { type CategoryGridItem } from './CategoryGrid';
 import { useTranslation } from '../../hooks/useTranslation';
 import { serviceCategories } from '../../data/yamlLoader';
+import Section from '../ui/Section';
+import SectionHeader from '../ui/SectionHeader';
+import CategoryDirectory from './CategoryDirectory';
 
-export default function ServicesSection({
-  title,
-  description,
-}: {
-  title?: string;
-  description?: string;
-}) {
+export default function ServicesSection() {
   const { t } = useTranslation();
 
   return (
     <Section>
       <SectionHeader
-        label="Services"
-        title={title || t('services.title')}
-        description={description || t('services.description')}
+        title={t('services.title')}
+        description={t('services.description')}
       />
-      <CategoryGrid
-        categories={serviceCategories.categories as CategoryGridItem[]}
+      <CategoryDirectory
+        categories={serviceCategories.categories}
         basePath="/services"
       />
     </Section>

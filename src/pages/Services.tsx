@@ -4,9 +4,11 @@ import {
   getCategorySubcategories,
   type CategoryIndex,
 } from '../data/yamlLoader';
-import ServicesSection from '../components/home/ServicesSection';
+import CategoryDirectory from '../components/home/CategoryDirectory';
 import CategoryPage from '../components/sections/CategoryPage';
+import PageHeader from '../components/sections/PageHeader';
 import SEO from '../components/SEO';
+import Section from '../components/ui/Section';
 import { useState, useEffect } from 'react';
 
 const Services: React.FC = () => {
@@ -33,17 +35,21 @@ const Services: React.FC = () => {
   }, [category, categoryData]);
 
   if (!category) {
+    const description = `Services of the municipal government of ${import.meta.env.VITE_GOVERNMENT_NAME}, by topic: what to bring, what it costs and which office to go to.`;
     return (
       <>
         <SEO
           title="Services"
-          description={`All services provided by the ${import.meta.env.VITE_GOVERNMENT_NAME} government. Find what you need for citizenship, business, education, and more.`}
+          description={description}
           keywords="government services, public services, local government, civic services"
         />
-        <ServicesSection
-          title={`All local government services`}
-          description={`All services provided by the ${import.meta.env.VITE_GOVERNMENT_NAME} government. Find what you need for citizenship, business, education, and more.`}
-        />
+        <PageHeader title="Services" description={description} />
+        <Section>
+          <CategoryDirectory
+            categories={serviceCategories.categories}
+            basePath="/services"
+          />
+        </Section>
       </>
     );
   }

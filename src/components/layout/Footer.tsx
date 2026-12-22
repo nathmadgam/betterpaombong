@@ -1,41 +1,28 @@
-import React from 'react';
-import {
+import { Facebook, Instagram, Twitter, Youtube } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { footerColumns, socialLinks } from '../../data/navigation';
+import { REPO_URL } from '../../data/site';
+import Container from '../ui/Container';
+import SmartLink from '../ui/SmartLink';
+
+const linkClass =
+  'text-white/80 no-underline underline-offset-4 transition-colors hover:text-white hover:underline';
+
+const socialIcons: Record<string, typeof Facebook> = {
   Facebook,
   Twitter,
   Instagram,
-  Youtube,
-} from 'lucide-react';
-import { footerNavigation } from '../../data/navigation';
-import { Link } from 'react-router';
-import { useTranslation } from 'react-i18next';
-import Container from '../ui/Container';
+  YouTube: Youtube,
+};
 
-const linkClass =
-  'text-white/80 no-underline transition-colors hover:text-white hover:underline';
-
-const Footer: React.FC = () => {
+export default function Footer() {
   const { t } = useTranslation('common');
 
-  const getSocialIcon = (label: string) => {
-    switch (label) {
-      case 'Facebook':
-        return <Facebook className="h-5 w-5" />;
-      case 'Twitter':
-        return <Twitter className="h-5 w-5" />;
-      case 'Instagram':
-        return <Instagram className="h-5 w-5" />;
-      case 'YouTube':
-        return <Youtube className="h-5 w-5" />;
-      default:
-        return null;
-    }
-  };
-
   return (
-    <footer className="mt-auto bg-ed-navy-ink pt-14 pb-7 text-sm text-white/75 max-md:pt-10">
+    <footer className="on-dark mt-auto bg-ed-navy-ink pt-14 pb-8 text-[15px] text-white/80 max-md:pt-10 print:hidden">
       <Container>
-        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-[2fr_repeat(3,1fr)] max-md:gap-8 max-md:pb-8">
-          <div>
+        <div className="grid gap-x-8 gap-y-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.7fr_repeat(4,1fr)]">
+          <div className="sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-3">
               <img
                 src={`${import.meta.env.BASE_URL}logo-white.svg`}
@@ -45,72 +32,75 @@ const Footer: React.FC = () => {
                 className="h-11 w-11 shrink-0"
               />
               <div>
-                <div className="font-display text-lg font-bold text-white">
+                <div className="font-display text-xl font-bold leading-tight text-white">
                   {t('site_name')}
                 </div>
-                <div className="eyebrow text-[10px] text-white/60">
+                <div className="text-sm text-white/70">
                   A BetterGov.ph community portal
                 </div>
               </div>
             </div>
-            <p className="mt-4 max-w-[340px] leading-relaxed text-white/60">
-              A volunteer-run portal with information and services for the
-              people of Paombong, Bulacan. Not an official government website.
+            <p className="mt-5 max-w-[360px] leading-relaxed">
+              Run by volunteers for the people of Paombong, Bulacan. This is not
+              an official government website.
             </p>
-            <div className="mt-6 flex gap-4">
-              {footerNavigation.socialLinks.map(link => (
-                <Link
-                  key={link.label}
-                  to={link.href}
-                  aria-label={link.label}
-                  className="text-white/60 transition-colors hover:text-white"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {getSocialIcon(link.label)}
-                </Link>
-              ))}
-            </div>
+            {socialLinks.length > 0 && (
+              <ul className="mt-3 flex flex-wrap gap-x-6">
+                {socialLinks.map(({ label, href }) => {
+                  const Icon = socialIcons[label];
+                  return (
+                    <li key={label}>
+                      <SmartLink
+                        href={href}
+                        className={`${linkClass} inline-flex min-h-11 items-center gap-2`}
+                      >
+                        {Icon && <Icon className="h-5 w-5" aria-hidden />}
+                        {label}
+                      </SmartLink>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
 
-          {footerNavigation.mainSections.map(section => (
-            <div key={section.title}>
-              <h3 className="eyebrow mb-[18px] font-mono text-white">
-                {section.title}
-              </h3>
-              <ul className="space-y-2.5">
-                {section.links.map(link => (
-                  <li key={link.label}>
-                    <Link to={link.href} className={linkClass}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          {footerColumns.map(sections => (
+            <div key={sections[0].title} className="space-y-9">
+              {sections.map(section => (
+                <div key={section.title}>
+                  <h2 className="mb-3 font-display text-base font-semibold text-white">
+                    {section.title}
+                  </h2>
+                  <ul>
+                    {section.links.map(link => (
+                      <li key={link.label}>
+                        <SmartLink
+                          href={link.href}
+                          className={`${linkClass} inline-block py-1`}
+                        >
+                          {link.label}
+                        </SmartLink>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           ))}
         </div>
 
-        <div className="flex flex-col gap-4 pt-6 text-[13px] md:flex-row md:items-center md:justify-between">
-          <p className="text-white/60">{t('footer.copyright')}</p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link
-              to="https://github.com/nathmadgam/betterpaombong"
-              className={linkClass}
-            >
+        <div className="flex flex-col gap-4 border-t border-white/15 pt-6 text-sm lg:flex-row lg:items-baseline lg:justify-between lg:gap-10">
+          <p className="max-w-[62ch] text-white/70">{t('footer.copyright')}</p>
+          <div className="flex shrink-0 flex-wrap gap-x-6 gap-y-2">
+            <SmartLink href={REPO_URL} className={linkClass}>
               Contribute on GitHub
-            </Link>
-            <Link to="/sitemap" className={linkClass}>
+            </SmartLink>
+            <SmartLink href="/sitemap" className={linkClass}>
               Sitemap
-            </Link>
-            <Link to="/accessibility" className={linkClass}>
-              Accessibility
-            </Link>
+            </SmartLink>
           </div>
         </div>
       </Container>
     </footer>
   );
-};
-
-export default Footer;
+}

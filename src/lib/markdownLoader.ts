@@ -61,7 +61,9 @@ function parseMarkdown(
   raw: string,
   data: Record<string, unknown> = {}
 ): MarkdownContent {
-  const content = interpolate(raw, data);
+  // A Windows checkout may use CRLF line endings, which the patterns below
+  // do not expect
+  const content = interpolate(raw.replace(/\r\n/g, '\n'), data);
 
   const header = splitHeader(content);
   // Fall back to the first `# Heading` anywhere if the file doesn't open

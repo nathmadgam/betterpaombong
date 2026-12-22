@@ -40,7 +40,7 @@ The website content is organized in three sections under the `content` folder at
 content/
 ├── government/
 │   └── departments/         # Executive, legislative, and other department pages
-├── pages/                   # Standalone pages: about.md is the /about page
+├── pages/                   # Standalone pages: privacy.md is the /privacy page
 └── services/
     ├── agriculture-fisheries/
     ├── business/
@@ -54,7 +54,35 @@ content/
     └── social-welfare/
 ```
 
-A file in `content/pages/` is a page of its own, outside Services and Government. It needs no index file: `content/pages/about.md` is shown at `/about`.
+A file in `content/pages/` is a page of its own, outside Services and Government. It needs no index file: `content/pages/privacy.md` is shown at `/privacy`. To list a new page in the sitemap and the search box on the home page, add it to `portalPages` in `src/data/siteIndex.ts`.
+
+### Facts Kept Outside the `content` Folder
+
+A few facts appear in several places on the site, so each is kept in one file under `src/data/`. You can edit these on GitHub the same way. Change only the text between the quotation marks.
+
+| To change                                          | Edit                                              |
+| -------------------------------------------------- | ------------------------------------------------- |
+| Hotline numbers, in the red bar and on `/hotlines` | `src/data/hotlines.ts`                            |
+| Facts about each barangay on the home page map     | `src/data/barangays.ts`                           |
+| Census counts in the population chart              | `src/data/population.ts`                          |
+| The contracts on `/public-works`                   | `src/data/publicWorks.json`, see below            |
+| The menu and the footer                            | `src/data/navigation.ts`                          |
+| Discord, Facebook page, contact email              | the `VITE_` values at the top of `vite.config.ts` |
+
+People may call a hotline in an emergency. Before you change one, find the number in a public source, then update its source link and the `CHECKED_ON` date in the same file.
+
+### Updating the Public Works List
+
+The contracts on `/public-works` come from the [DPWH Transparency Portal](https://transparency.dpwh.gov.ph/). The portal does not let programs read it, so the list is updated by hand:
+
+1. Open the portal and type "Paombong" in its search box.
+2. Compare the results with `src/data/publicWorks.json`. Each entry has the contract ID, such as `24CC0353`.
+3. If a contract has changed, update its `status`, `cost`, `started`, `finished` and `contractors`. The status is `not-awarded`, `not-started`, `under-way` or `finished`. While it is under way, `progress` is the percentage done.
+4. For a new contract, copy an existing entry and change it. Put the portal's exact description in `record`, and say the same in a few plain words in `title`.
+5. Read where the work is. Leave a contract out if Paombong is only part of a road's name. If the work is partly in another town, add `"shared": true`.
+6. Change the `READ_ON` date in `src/data/publicWorks.ts`, and the date in `content/pages/methodology.md`.
+
+If the portal marks a new contractor "[REVOKED]", check that the paragraph about contractors in `src/pages/PublicWorks.tsx` is still true.
 
 ### Three Types of Files
 
@@ -248,6 +276,10 @@ _Italic text_
 [Link text](https://example.com)
 ```
 
+### Phone Numbers
+
+Write a number as `(044) 761-3199` or `0939-402-7467`, with nothing around it. The site turns it into a link that people can tap to call.
+
 ### Tables
 
 ```markdown
@@ -260,7 +292,7 @@ _Italic text_
 ### Horizontal Lines
 
 ```markdown
----
+***
 ```
 
 ### Blockquotes

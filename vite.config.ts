@@ -18,6 +18,16 @@ const defaults: Record<string, string> = {
     'paombong, bulacan, local government, municipal hall, services',
   VITE_WEBSITE_URL: 'https://betterpaombong.org',
   VITE_OG_IMAGE_URL: 'https://betterpaombong.org/og-image.png',
+  // The community chat linked in the footer, /about and /get-involved. Until
+  // Paombong has its own server, this is the national BetterGov.ph one.
+  VITE_DISCORD_NAME: 'BetterGov.ph Discord',
+  VITE_DISCORD_URL: 'https://discord.gg/bettergovph',
+  // The project's own Facebook page, linked in the footer, /about and
+  // /get-involved, and named in index.html for search engines.
+  VITE_FACEBOOK_URL: 'https://www.facebook.com/profile.php?id=61597930799203',
+  // A public address for the project. Setting it adds an "Email us" button to
+  // the contact form on /about.
+  VITE_CONTACT_EMAIL: '',
 };
 
 // https://vite.dev/config/

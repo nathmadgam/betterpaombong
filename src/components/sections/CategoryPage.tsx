@@ -67,7 +67,6 @@ export default function CategoryPage({
               pages={index.pages}
               layout={index.layout}
               basePath={`${basePath}/${category.slug}`}
-              eyebrow={category.category}
             />
           </>
         )}
