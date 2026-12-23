@@ -1,22 +1,11 @@
-/**
- * The 14 barangays, for the map on the home page.
- *
- * Outlines are simplified from the boundary files that NAMRIA and the PSA
- * publish through OCHA (CC BY 3.0 IGO), by way of
- * https://github.com/faeldon/philippines-json-maps. They show roughly where a
- * barangay is and must not be used to settle a boundary.
- */
+/** The 14 barangays. Their shapes are in barangayMap.ts. */
 export interface Barangay {
   name: string;
   /** Heading on /government/departments/barangays. */
   slug: string;
-  /** SVG path in the map's own units: 422 wide, 1000 tall, north at the top. */
-  outline: string;
   /** Where the name goes on the map. */
   center: [number, number];
-  /** Too small to hold its own name on the map. */
-  small?: boolean;
-  /** 2020 census. */
+  /** 2024 census, from the PSA. */
   population: number;
   /** From the municipal tax maps. */
   hectares: number;
@@ -24,19 +13,14 @@ export interface Barangay {
   places: string[];
 }
 
-export const MAP_WIDTH = 422;
-export const MAP_HEIGHT = 1000;
-
 const HEALTH_STATION = 'Barangay health station';
 
 export const barangays: Barangay[] = [
   {
     name: 'Binakod',
     slug: 'binakod',
-    outline:
-      'M358 649L249 610L238 545L209 581L125 574L111 635L155 663L92 738L101 808L156 757L242 851L290 837L369 813Z',
-    center: [237, 710],
-    population: 1886,
+    center: [228, 706],
+    population: 2316,
     hectares: 444.77,
     places: [
       'Binakod Elementary School',
@@ -48,9 +32,8 @@ export const barangays: Barangay[] = [
   {
     name: 'Kapitangan',
     slug: 'kapitangan',
-    outline: 'M285 142L296 46L173 0L150 71L246 145Z',
-    center: [228, 76],
-    population: 4708,
+    center: [226, 66],
+    population: 4788,
     hectares: 208.68,
     places: [
       'Kapitangan Elementary School',
@@ -62,28 +45,24 @@ export const barangays: Barangay[] = [
   {
     name: 'Malumot',
     slug: 'malumot',
-    outline: 'M275 322L264 321L268 378L274 325Z',
-    center: [269, 344],
-    small: true,
-    population: 1423,
+    center: [271, 365],
+    population: 1409,
     hectares: 6.59,
     places: [HEALTH_STATION],
   },
   {
     name: 'Masukol',
     slug: 'masukol',
-    outline: 'M290 837L242 851L156 757L101 808L93 894L161 969L262 959L276 890Z',
-    center: [183, 876],
-    population: 1389,
+    center: [140, 863],
+    population: 1444,
     hectares: 491.47,
     places: ['Masukol Elementary School', HEALTH_STATION],
   },
   {
     name: 'Pinalagdan',
     slug: 'pinalagdan',
-    outline: 'M246 145L150 71L92 132L93 176L141 179Z',
-    center: [153, 134],
-    population: 3253,
+    center: [212, 134],
+    population: 3334,
     hectares: 160.47,
     places: [
       'Pinalagdan Elementary School',
@@ -94,10 +73,8 @@ export const barangays: Barangay[] = [
   {
     name: 'Poblacion',
     slug: 'poblacion',
-    outline: 'M275 322L261 292L251 306L264 321Z',
-    center: [263, 309],
-    small: true,
-    population: 1462,
+    center: [265, 309],
+    population: 1546,
     hectares: 9.07,
     places: [
       'Rural Health Unit I',
@@ -109,20 +86,16 @@ export const barangays: Barangay[] = [
   {
     name: 'San Isidro I',
     slug: 'san-isidro-i',
-    outline: 'M215 272L221 337L251 306L261 292Z',
-    center: [233, 301],
-    small: true,
-    population: 3427,
+    center: [198, 298],
+    population: 3516,
     hectares: 40.43,
     places: ['Pulo Elementary School', HEALTH_STATION, 'Municipal Market'],
   },
   {
     name: 'San Isidro II',
     slug: 'san-isidro-ii',
-    outline:
-      'M141 179L93 176L50 293L0 348L43 406L52 497L82 447L137 466L205 416L221 337L215 272Z',
-    center: [121, 332],
-    population: 12011,
+    center: [108, 252],
+    population: 12271,
     hectares: 483.71,
     places: [
       'Pinagtulayan Elementary School',
@@ -134,10 +107,8 @@ export const barangays: Barangay[] = [
   {
     name: 'San Jose',
     slug: 'san-jose',
-    outline:
-      'M389 345L274 325L268 378L281 404L238 545L249 610L358 649L413 613L421 478L384 405Z',
-    center: [332, 496],
-    population: 5209,
+    center: [332, 544],
+    population: 6462,
     hectares: 997.51,
     places: [
       'San Jose Elementary School',
@@ -148,10 +119,8 @@ export const barangays: Barangay[] = [
   {
     name: 'San Roque',
     slug: 'san-roque',
-    outline:
-      'M251 306L221 337L205 416L137 466L82 447L52 497L34 576L84 649L92 738L155 663L111 635L125 574L209 581L238 545L281 404L268 378L264 321Z',
-    center: [158, 514],
-    population: 4810,
+    center: [172, 480],
+    population: 4888,
     hectares: 708.63,
     places: [
       'Paombong Central School',
@@ -162,18 +131,16 @@ export const barangays: Barangay[] = [
   {
     name: 'San Vicente',
     slug: 'san-vicente',
-    outline: 'M361 311L262 291L261 292L275 322L274 325L389 345Z',
-    center: [325, 320],
-    population: 3176,
+    center: [333, 333],
+    population: 3280,
     hectares: 102.41,
     places: [HEALTH_STATION],
   },
   {
     name: 'Santa Cruz',
     slug: 'santa-cruz',
-    outline: 'M369 813L290 837L276 890L281 950L374 1000L399 983L413 852Z',
-    center: [347, 903],
-    population: 1386,
+    center: [329, 892],
+    population: 1550,
     hectares: 421.83,
     places: [
       'Santa Cruz Elementary School',
@@ -184,9 +151,8 @@ export const barangays: Barangay[] = [
   {
     name: 'Santo Niño',
     slug: 'santo-nino',
-    outline: 'M361 311L371 260L302 226L262 291Z',
-    center: [321, 274],
-    population: 3574,
+    center: [312, 266],
+    population: 3625,
     hectares: 108.05,
     places: [
       'Santo Niño Elementary School',
@@ -197,9 +163,8 @@ export const barangays: Barangay[] = [
   {
     name: 'Santo Rosario',
     slug: 'santo-rosario',
-    outline: 'M302 226L285 142L246 145L141 179L215 272L261 292L262 291Z',
-    center: [229, 206],
-    population: 7982,
+    center: [225, 218],
+    population: 8024,
     hectares: 199.97,
     places: ['Santo Rosario Elementary School', `${HEALTH_STATION}, Central`],
   },

@@ -1,11 +1,14 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
 import {
-  MAP_HEIGHT,
-  MAP_WIDTH,
-  barangays,
-  type Barangay,
-} from '../../data/barangays';
+  MAP_VIEW,
+  bay,
+  outlines,
+  rivers,
+  roads,
+  townBorders,
+} from '../../data/barangayMap';
+import { barangays, type Barangay } from '../../data/barangays';
 import { town } from '../../data/population';
 import { cn } from '../../lib/utils';
 import Section from '../ui/Section';
@@ -19,7 +22,6 @@ const linkClass =
 const format = (value: number) => value.toLocaleString('en-US');
 
 const WHOLE_TOWN = 'All of Paombong';
-const total2020 = barangays.reduce((sum, b) => sum + b.population, 0);
 const largest = (by: (barangay: Barangay) => number) =>
   barangays.reduce((top, b) => (by(b) > by(top) ? b : top));
 const mostPeople = largest(b => b.population);
@@ -27,11 +29,16 @@ const mostLand = largest(b => b.hectares);
 
 /** Places around the town, for finding your bearings. */
 const surroundings: [string, number, number][] = [
-  ['Calumpit', 228, -16],
-  ['Malolos', 374, 128],
-  ['Hagonoy', 40, 800],
-  ['Manila Bay', 232, 1040],
+  ['Calumpit', 60, -18],
+  ['Malolos', 462, 190],
+  ['Hagonoy', -30, 560],
 ];
+
+/** Barangays too small for their own name: where the name goes instead. */
+const callouts: Record<string, [number, number]> = {
+  poblacion: [424, 302],
+  malumot: [424, 352],
+};
 
 interface MapProps {
   selected?: Barangay;
@@ -42,66 +49,128 @@ interface MapProps {
 function Map({ selected, onSelect }: MapProps) {
   return (
     <svg
-      viewBox={`-6 -40 ${MAP_WIDTH + 12} ${MAP_HEIGHT + 96}`}
+      viewBox={MAP_VIEW}
       aria-hidden="true"
-      className="block w-full select-none"
+      className="block w-full select-none bg-[#e9eef6]"
     >
-      {barangays.map(({ name, slug, outline }) => (
+      <path d={bay} className="fill-[#b9d3f7]" />
+      <path
+        d={townBorders}
+        fill="none"
+        strokeWidth="1.5"
+        strokeDasharray="6 5"
+        className="stroke-ed-rule-strong"
+      />
+
+      {barangays.map(({ name, slug }) => (
         <path
           key={slug}
-          d={outline}
+          d={outlines[slug]}
           onClick={() => onSelect(slug)}
-          strokeWidth="3"
-          strokeLinejoin="round"
           className={cn(
-            'cursor-pointer stroke-ed-paper transition-colors',
+            'cursor-pointer transition-colors',
             slug === selected?.slug
               ? 'fill-ed-navy'
-              : 'fill-[#cfdcf3] hover:fill-[#a9c0ea]'
+              : 'fill-ed-paper hover:fill-[#d5e2fb]'
           )}
         >
           <title>{name}</title>
         </path>
       ))}
+
       <g
-        textAnchor="middle"
-        className="pointer-events-none text-[17px] max-lg:hidden"
+        fill="none"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+        className="pointer-events-none"
+      >
+        <path d={rivers} strokeWidth="2.5" className="stroke-[#8db6f0]" />
+        <path d={roads} strokeWidth="2" className="stroke-[#c9a86a]" />
+        {barangays.map(({ slug }) => (
+          <path
+            key={slug}
+            d={outlines[slug]}
+            strokeWidth="1.75"
+            className="stroke-[#5f7fb8]"
+          />
+        ))}
+        {selected && (
+          <path
+            d={outlines[selected.slug]}
+            strokeWidth="3"
+            className="stroke-ed-navy-ink"
+          />
+        )}
+      </g>
+
+      <g
+        strokeLinejoin="round"
+        className="pointer-events-none text-[17px] [paint-order:stroke] max-lg:hidden"
       >
         {surroundings.map(([name, x, y]) => (
-          <text key={name} x={x} y={y} className="fill-ed-ink-2 italic">
+          <text
+            key={name}
+            x={x}
+            y={y}
+            textAnchor="middle"
+            className="fill-ed-ink-2 italic"
+          >
             {name}
           </text>
         ))}
-        {barangays
-          .filter(b => !b.small && b !== selected)
-          .map(({ name, slug, center: [x, y] }) => (
-            <text key={slug} x={x} y={y + 6} className="fill-ed-ink">
+        <text
+          x="110"
+          y="1046"
+          textAnchor="middle"
+          className="fill-ed-navy-ink italic"
+        >
+          Manila Bay
+        </text>
+        {barangays.map(barangay => {
+          const { name, slug, center } = barangay;
+          const isSelected = barangay === selected;
+          const callout = callouts[slug];
+          if (callout) {
+            return (
+              <g key={slug}>
+                <path
+                  d={`M${center[0]} ${center[1]}L${callout[0] - 6} ${callout[1] - 6}`}
+                  className="stroke-ed-ink-2"
+                />
+                <circle
+                  cx={center[0]}
+                  cy={center[1]}
+                  r="3.5"
+                  className="fill-ed-ink"
+                />
+                <text
+                  x={callout[0]}
+                  y={callout[1]}
+                  className={cn('fill-ed-ink', isSelected && 'font-semibold')}
+                >
+                  {name}
+                </text>
+              </g>
+            );
+          }
+          return (
+            <text
+              key={slug}
+              x={center[0]}
+              y={center[1] + 6}
+              textAnchor="middle"
+              strokeWidth="5"
+              className={
+                isSelected
+                  ? 'fill-white stroke-ed-navy font-semibold'
+                  : 'fill-ed-ink stroke-ed-paper'
+              }
+            >
               {name}
             </text>
-          ))}
-        {selected && (
-          <text
-            x={selected.center[0]}
-            y={selected.center[1] + (selected.small ? 34 : 6)}
-            strokeWidth={selected.small ? 5 : 0}
-            strokeLinejoin="round"
-            className={cn(
-              'font-semibold [paint-order:stroke]',
-              selected.small ? 'fill-ed-ink stroke-ed-paper' : 'fill-white'
-            )}
-          >
-            {selected.name}
-          </text>
-        )}
+          );
+        })}
       </g>
-      {/* The bay, below the southern barangays */}
-      <path
-        d="M20 1010q14-9 28 0t28 0t28 0M128 1026q14-9 28 0t28 0M300 1030q14-9 28 0t28 0t28 0"
-        fill="none"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        className="stroke-ed-rule-strong"
-      />
     </svg>
   );
 }
@@ -158,7 +227,7 @@ function Details({ barangay }: { barangay?: Barangay }) {
       </h3>
       <Figures
         rows={[
-          ['People, 2020 census', format(barangay.population)],
+          [`People, ${town.censusYear} census`, format(barangay.population)],
           ['Land, from tax maps', `${format(barangay.hectares)} hectares`],
         ]}
       />
@@ -198,7 +267,7 @@ export default function BarangayMap() {
   const selectId = useId();
 
   const choices = [
-    { slug: '', name: WHOLE_TOWN, population: total2020 },
+    { slug: '', name: WHOLE_TOWN, population: town.population },
     ...barangays,
   ];
 
@@ -230,11 +299,11 @@ export default function BarangayMap() {
         </select>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-x-5 gap-y-10 sm:gap-x-10 lg:grid-cols-[220px_minmax(0,320px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] xl:grid-cols-[240px_minmax(0,340px)_minmax(0,1fr)] xl:gap-x-14">
+      <div className="grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-x-5 gap-y-10 sm:gap-x-10 lg:grid-cols-[220px_minmax(0,360px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] xl:grid-cols-[240px_minmax(0,460px)_minmax(0,1fr)] xl:gap-x-14">
         <div className="hidden lg:row-span-2 lg:block">
           <p className="flex justify-between px-3 pb-2 text-sm text-ed-ink-2">
             <span>Barangay</span>
-            <span>People in 2020</span>
+            <span>People in {town.censusYear}</span>
           </p>
           <ul className="border-b border-ed-rule">
             {choices.map(choice => (
@@ -279,54 +348,32 @@ export default function BarangayMap() {
 
       <div className="mt-10 grid max-w-[58ch] gap-x-14 gap-y-4 text-sm leading-relaxed text-ed-ink-2 lg:max-w-none lg:grid-cols-[repeat(2,minmax(0,58ch))]">
         <p>
-          Barangay outlines: NAMRIA and the Philippine Statistics Authority,
-          through{' '}
+          Map: ©{' '}
           <SmartLink
-            href="https://data.humdata.org/dataset/cod-ab-phl"
+            href="https://www.openstreetmap.org/copyright"
             className={linkClass}
           >
-            OCHA
-          </SmartLink>{' '}
-          (
-          <SmartLink
-            href="https://creativecommons.org/licenses/by/3.0/igo/"
-            className={linkClass}
-          >
-            CC BY 3.0 IGO
+            OpenStreetMap contributors
           </SmartLink>
-          ), simplified by{' '}
-          <SmartLink
-            href="https://github.com/faeldon/philippines-json-maps"
-            className={linkClass}
-          >
-            James Faeldon
-          </SmartLink>
-          . They are rough and cannot settle a boundary question.
+          . Rivers are blue and main roads are brown. The outlines are
+          volunteer-made and cannot settle a boundary question.
         </p>
         <p>
-          Census counts: Philippine Statistics Authority, through the{' '}
+          Census counts: Philippine Statistics Authority,{' '}
           <SmartLink
-            href="https://bulacan.gov.ph/cities-and-municipalities/paombong/"
+            href="https://psa.gov.ph/classification/psgc/barangays/0301416000"
             className={linkClass}
           >
-            Province of Bulacan
+            2024 census by barangay
           </SmartLink>
-          ,{' '}
-          <SmartLink
-            href="https://www.citypopulation.de/en/philippines/luzon/admin/bulacan/031416__paombong/"
-            className={linkClass}
-          >
-            City Population
-          </SmartLink>{' '}
-          and{' '}
+          , the latest there is. Earlier totals are through{' '}
           <SmartLink
             href="https://en.wikipedia.org/wiki/Paombong"
             className={linkClass}
           >
             Wikipedia
           </SmartLink>
-          . The PSA has counts per barangay for 2024, but we have not found them
-          published in full, so the barangays show 2020.
+          .
         </p>
       </div>
     </Section>

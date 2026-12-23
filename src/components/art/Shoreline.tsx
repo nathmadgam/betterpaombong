@@ -1,159 +1,189 @@
 import { cn } from '../../lib/utils';
-import { frond } from './nipa';
-import { Jar, Tube } from './vinegar';
+import { solidFrond } from './nipa';
 
-/** Where the ground meets the water, in the drawing's own units. */
-const SHORE = 204;
+/** Where the far bank meets the water, in the drawing's own units. */
+const HORIZON = 176;
 
-// [x of the clump, then the length and lean of each frond]
-const nipaClumps: [number, [number, number][]][] = [
-  [
-    64,
-    [
-      [128, -0.62],
-      [158, -0.2],
-      [150, 0.3],
-      [80, 0.7],
+// [how far the tip reaches sideways, how high it stands] for each frond
+type Clump = { x: number; y: number; fronds: [number, number][] };
+
+const clump = ({ x, y, fronds }: Clump) =>
+  fronds
+    .map(([reach, height], i) => {
+      const foot = x + (i - (fronds.length - 1) / 2) * 5;
+      return solidFrond(
+        [foot, y],
+        [foot + reach * 0.3, y - height * 0.98],
+        [foot + reach, y - height]
+      );
+    })
+    .join('');
+
+const near = [
+  {
+    x: 60,
+    y: 268,
+    fronds: [
+      [-120, 130],
+      [-66, 190],
+      [16, 214],
+      [96, 186],
+      [150, 118],
     ],
-  ],
-  [
-    206,
-    [
-      [76, -0.7],
-      [142, -0.3],
-      [170, 0.08],
-      [134, 0.36],
-      [70, 0.8],
+  },
+  {
+    x: 212,
+    y: 272,
+    fronds: [
+      [-96, 104],
+      [-40, 158],
+      [38, 166],
+      [106, 104],
     ],
-  ],
-  [
-    352,
-    [
-      [72, -0.6],
-      [138, -0.18],
-      [122, 0.36],
-      [84, 0.78],
+  },
+  {
+    x: 1392,
+    y: 272,
+    fronds: [
+      [-112, 96],
+      [-48, 150],
+      [34, 160],
+      [92, 100],
     ],
-  ],
+  },
+  {
+    x: 1548,
+    y: 268,
+    fronds: [
+      [-152, 122],
+      [-92, 184],
+      [-8, 210],
+      [78, 180],
+    ],
+  },
+] satisfies Clump[];
+
+const middle = [
+  {
+    x: 356,
+    y: 196,
+    fronds: [
+      [-62, 58],
+      [-26, 96],
+      [22, 104],
+      [66, 62],
+    ],
+  },
+  {
+    x: 1216,
+    y: 196,
+    fronds: [
+      [-70, 60],
+      [-30, 100],
+      [18, 112],
+      [64, 70],
+    ],
+  },
+  {
+    x: 1300,
+    y: 198,
+    fronds: [
+      [-56, 56],
+      [-14, 92],
+      [40, 84],
+    ],
+  },
+] satisfies Clump[];
+
+const nearNipa = near.map(clump).join('');
+const middleNipa = middle.map(clump).join('');
+
+// Light on the water: [x, y, width]
+const glints: [number, number, number][] = [
+  [420, 192, 90],
+  [650, 188, 150],
+  [842, 196, 60],
+  [1010, 190, 120],
+  [340, 212, 130],
+  [560, 218, 70],
+  [716, 210, 44],
+  [1080, 214, 150],
+  [470, 236, 180],
+  [740, 240, 110],
+  [960, 232, 90],
+  [1160, 242, 120],
 ];
 
-const nipa = nipaClumps
-  .flatMap(([x, fronds]) =>
-    fronds.map(([length, lean], i) =>
-      frond(x + (i - (fronds.length - 1) / 2) * 7, SHORE, length, lean)
-    )
-  )
-  .join('');
-
-const ripple = (x: number, y: number, waves: number) =>
-  `M${x} ${y}q7-5 14 0${'t14 0'.repeat(waves - 1)}`;
-
 /**
- * Paombong from its nipa swamps to Manila Bay, drawn for this site: sap tubes
- * and vinegar jars, a hut on a fishpond dike, salt and an outrigger boat. It
- * shows no real place. Decoration only, so screen readers skip it.
+ * The nipa swamps of Paombong opening onto Manila Bay, in flat blues, drawn
+ * for this site. It shows no real place. Decoration only, so screen readers
+ * skip it.
  */
 export default function Shoreline({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 1600 240"
-      // Narrow screens keep the nipa and the jars and lose the bay
+      viewBox="0 0 1600 260"
+      // Narrow screens keep the nipa and the house and lose the far side
       preserveAspectRatio="xMinYMax slice"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
-      className={cn(
-        'block w-full text-white [--art-ground:var(--color-ed-navy-2)]',
-        className
-      )}
+      className={cn('block w-full', className)}
     >
-      {/* Nipa, with a tube hung on a cut stalk */}
-      <path d={nipa} strokeWidth="1.5" />
-      <path d="M276 204C272 164 280 142 301 139" />
+      {/* Far bank */}
       <path
-        d="M294 138H308V178A7 2.6 0 0 1 294 178Z"
-        fill="var(--art-ground)"
+        d="M0 176V150Q90 138 190 146T400 150Q520 158 640 164T860 169Q980 168 1080 160T1290 148Q1420 138 1600 144V176Z"
+        fill="#1f58cf"
       />
-      <path d="M294 152Q301 155 308 152" />
-      <path
-        d={
-          ripple(14, 218, 4) +
-          ripple(112, 224, 3) +
-          ripple(196, 216, 4) +
-          ripple(290, 225, 5) +
-          ripple(388, 217, 2)
-        }
-        opacity="0.7"
-      />
-      <path d="M0 204H728L748 188H1006L1026 204" />
+      <path d={`M0 ${HORIZON}H1600V260H0Z`} fill="#0b3da9" />
+      {glints.map(([x, y, width]) => (
+        <rect
+          key={`${x}-${y}`}
+          x={x}
+          y={y}
+          width={width}
+          height="2.5"
+          rx="1.25"
+          fill="#2f69df"
+        />
+      ))}
 
-      <Jar x={478} y={SHORE} scale={0.94} />
-      <Jar x={568} y={SHORE} scale={1.14} />
-      <Jar x={652} y={SHORE} scale={0.86} />
-      <Tube x={706} y={SHORE} height={72} tilt={-9} />
-      <Tube x={724} y={SHORE} height={86} tilt={-14} />
+      {/* Middle bank, with the house on stilts over the water */}
+      <g fill="#0a3390">
+        <path d="M250 198Q340 184 452 190T560 198Z" />
+        <path d="M1130 198Q1210 186 1300 189T1430 198Z" />
+        <path d={middleNipa} />
+      </g>
+      <g>
+        <path
+          d="M462 160H467V206H462ZM496 160H501V208H496ZM532 160H537V208H532ZM564 160H569V206H564Z"
+          fill="#08286e"
+        />
+        <path d="M452 158H580V164H452Z" fill="#08286e" />
+        <path d="M464 124H568V158H464Z" fill="#c9d9fb" />
+        <path d="M480 133H502V148H480ZM528 131H546V158H528Z" fill="#0a3390" />
+        <path d="M446 128L480 88H552L586 128Q516 121 446 128Z" fill="#fff" />
+      </g>
 
-      {/* Hut on the dike */}
-      <path d="M806 188V148M838 188V148M876 188V148M908 188V148M806 170L838 150M876 150L908 170" />
-      <path d="M798 148H916V110H798Z" fill="var(--art-ground)" />
-      <path d="M826 122H852V138H826Z M826 122L818 131M874 148V118H894V148" />
+      {/* Banca with its outrigger, under sail */}
+      <path d="M822 106H825V190H822Z" fill="#08286e" />
+      <path d="M826 110Q868 138 884 180Q852 174 826 179Z" fill="#fff" />
       <path
-        d="M782 114L818 66H896L932 114Q857 106 782 114Z"
-        fill="var(--art-ground)"
+        d="M742 176Q768 188 824 188T910 174Q898 200 866 202H786Q754 200 742 176Z"
+        fill="#08286e"
       />
       <path
-        d="M800 110L828 70M820 108L842 70M842 107L856 70M864 107L868 70M886 107L880 70M906 109L890 70"
-        strokeWidth="1.5"
-        opacity="0.7"
+        d="M786 190Q780 192 779 209M862 190Q868 192 869 209M758 209H890"
+        fill="none"
+        stroke="#c9d9fb"
+        strokeWidth="2.5"
+        strokeLinecap="round"
       />
-      <path d="M884 188L880 148M894 188L890 148M883 178H893M882 168H892M881 158H891" />
 
-      {/* Egret */}
-      <path d="M963 188V158M970 188V157M944 158C950 146 968 142 979 149C975 159 957 164 944 158ZM976 147C988 137 972 126 978 113C981 107 989 108 990 113L1010 118L989 119" />
-
-      {/* Fishpond */}
-      <path d="M1048 204V168M1082 204V164M1116 204V168M1150 204V165M1184 204V169M1040 178Q1116 186 1192 178M1040 190Q1116 198 1192 190" />
-      <path
-        d={ripple(1046, 216, 3) + ripple(1112, 224, 4) + ripple(1180, 215, 2)}
-        opacity="0.7"
-      />
-      <path d="M1026 204H1360" />
-
-      {/* Salt */}
-      <path
-        d="M1208 204C1228 186 1240 164 1249 156C1258 164 1272 186 1290 204Z"
-        fill="var(--art-ground)"
-      />
-      <path
-        d="M1262 204C1284 180 1298 154 1309 144C1320 154 1336 180 1358 204Z"
-        fill="var(--art-ground)"
-      />
-      <path
-        d="M1303 164h.1M1313 174h.1M1300 184h.1M1322 188h.1M1309 194h.1M1288 194h.1M1247 176h.1M1240 188h.1M1254 192h.1M1336 197h.1"
-        strokeWidth="3"
-      />
-      <path d="M1338 204L1370 128M1358 124L1382 134" />
-
-      {/* Outrigger boat on the bay */}
-      <path
-        d="M1392 176C1420 196 1520 198 1564 170C1556 192 1540 202 1520 204H1430C1412 202 1398 192 1392 176Z"
-        fill="var(--art-ground)"
-      />
-      <path d="M1438 190C1436 176 1428 178 1426 212M1516 190C1516 176 1524 178 1526 212M1404 213H1552" />
-      <path d="M1470 186V132M1470 132L1510 180" opacity="0.7" />
-      <path
-        d={
-          ripple(1376, 225, 3) +
-          ripple(1444, 231, 5) +
-          ripple(1530, 224, 3) +
-          ripple(1566, 204, 3) +
-          ripple(1572, 214, 2)
-        }
-        opacity="0.7"
-      />
+      {/* Near bank */}
+      <g fill="#08286e">
+        <path d="M0 260V238Q120 226 236 240T420 260Z" />
+        <path d="M1190 260Q1290 240 1400 238T1600 232V260Z" />
+        <path d={nearNipa} />
+      </g>
     </svg>
   );
 }

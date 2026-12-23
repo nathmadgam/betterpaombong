@@ -31,12 +31,12 @@ If you find something out of date, see [corrections](corrections).
 
 ## The map, the chart and the public works list
 
-- **Barangay outlines** come from the national mapping agency (NAMRIA) and the Philippine Statistics Authority, [published by the UN office OCHA](https://data.humdata.org/dataset/cod-ab-phl) and [simplified by James Faeldon](https://github.com/faeldon/philippines-json-maps). They are rough, and they cannot settle a boundary question.
-- **People per barangay** are from the 2020 census, as listed by the [Province of Bulacan](https://bulacan.gov.ph/cities-and-municipalities/paombong/).
+- **The map** of barangay outlines, rivers and main roads is from [OpenStreetMap](https://www.openstreetmap.org/copyright), which volunteers draw. It cannot settle a boundary question.
+- **People per barangay** are from the 2024 census, the latest there is, as listed by the [Philippine Statistics Authority](https://psa.gov.ph/classification/psgc/barangays/0301416000). We copied them from [an open copy](https://github.com/faeldon/philippines-psgc-shapefiles) of its data file and checked that they add up to the official total of 58,453.
 - **Land area per barangay** is from the municipality's [tax maps](https://paombong.gov.ph/physical-demographic-profile/). These add up to less than the official land area of the town.
 - **Census totals since 1903** and the number of households are from the Philippine Statistics Authority, as listed by [Wikipedia](https://en.wikipedia.org/wiki/Paombong). [City Population](https://www.citypopulation.de/en/philippines/luzon/admin/bulacan/031416__paombong/) lists the same totals for 1990 to 2024.
 - **Public works contracts** are from the [transparency portal](https://transparency.dpwh.gov.ph/) of the national public works department (DPWH). We copied them on 22 December 2026 and gave each a short title. [The page itself](public-works) says what we left out and why.
 
 ## Using what is here
 
-The text and the code of this site are in the [public domain](https://github.com/nathmadgam/betterpaombong/blob/main/LICENSE). You may copy, change and share them without asking. The barangay outlines are the exception: their license, [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/), asks you to credit the source.
+The text and the code of this site are in the [public domain](https://github.com/nathmadgam/betterpaombong/blob/main/LICENSE). You may copy, change and share them without asking. The barangay map is the exception: it is © OpenStreetMap contributors, and [its license](https://www.openstreetmap.org/copyright) asks you to credit them and to share changes to the data under the same terms.

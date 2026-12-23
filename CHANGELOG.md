@@ -13,15 +13,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `/hotlines` and a red bar with emergency numbers on every page, both from `src/data/hotlines.ts`
 - Pages: Get involved, Transparency, Explore Paombong, History and culture, Sources and methods, Corrections and Privacy (`content/pages/`)
 - Home page search that understands common Filipino words (`src/lib/findPages.ts`)
-- Home page barangay map and population chart (`src/data/barangays.ts`, `src/data/population.ts`)
-- 2024 census totals and 2020 counts by barangay on Paombong at a glance
+- Home page barangay map and population chart (`src/data/barangays.ts`, `src/data/barangayMap.ts`, `src/data/population.ts`). The map is drawn from OpenStreetMap, with rivers and main roads
+- 2024 census totals and counts by barangay on the home page map and on Paombong at a glance
 - Phone numbers on content pages are links that people can tap to call (`src/lib/linkPhoneNumbers.ts`)
 - The project's Facebook page, linked in the footer, on `/about` and `/get-involved`, and in the structured data that search engines read (`VITE_FACEBOOK_URL`)
 - `/public-works`: the DPWH contracts for work in Paombong since 2016, with filters by barangay, type and status (`src/data/publicWorks.json`). CONTENT-MANAGEMENT.md explains how to update the list
 
 ### Changed
 
-- New header, menus, footer and home page, with line drawings of Paombong's nipa, vinegar jars, salt and fishponds
+- New header, menus, footer and home page, with drawings of Paombong's nipa swamps, vinegar jars and the bay
 - `/services` and `/government` have their own page headings, and `/government` lists its pages right away
 - The Mayor and Vice Mayor page is no longer titled "Executive", and its side menu lists all four of its sections
 - The Sangguniang Bayan page has the same header as every other page

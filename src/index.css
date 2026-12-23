@@ -48,8 +48,6 @@
 
   --animate-fade-in: fadeIn 0.5s ease-in-out;
   --animate-slide-in: slideIn 0.5s ease-out;
-  /* The home page drawing is laid down from the town to the bay, once */
-  --animate-draw-across: drawAcross 1.6s cubic-bezier(0.16, 1, 0.3, 1);
 
   @keyframes fadeIn {
     0% {
@@ -57,15 +55,6 @@
     }
     100% {
       opacity: 1;
-    }
-  }
-
-  @keyframes drawAcross {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
     }
   }
 

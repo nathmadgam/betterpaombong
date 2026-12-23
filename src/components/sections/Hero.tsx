@@ -66,7 +66,7 @@ export default function Hero() {
           </ul>
         </nav>
       </Container>
-      <Shoreline className="mt-8 aspect-[1600/240] min-h-[132px] animate-draw-across md:mt-10" />
+      <Shoreline className="mt-8 aspect-[1600/260] min-h-[150px] md:mt-10" />
     </section>
   );
 }
