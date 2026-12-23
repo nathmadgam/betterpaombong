@@ -1,10 +1,7 @@
 import { Link } from 'react-router';
-import { frond } from '../art/nipa';
-import { Jar, Tube } from '../art/vinegar';
+import jars from '../../assets/vinegar-jars.webp';
 import Section from '../ui/Section';
 import { buttonClass } from '../ui/buttonClass';
-
-const FLOOR = 214;
 
 /** What the town is known for, leading to the pages about it. */
 export default function VinegarStory() {
@@ -35,33 +32,15 @@ export default function VinegarStory() {
             </Link>
           </div>
         </div>
-        <svg
-          viewBox="0 0 440 220"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.25"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-          className="block w-full max-w-[520px] text-ed-navy-ink [--art-ground:var(--color-ed-paper-2)] lg:justify-self-end"
-        >
-          <path
-            d={
-              frond(350, FLOOR, 190, 0.34) +
-              frond(340, FLOOR, 200, -0.06) +
-              frond(332, FLOOR, 168, -0.42)
-            }
-            strokeWidth="1.5"
-            className="text-ed-sage"
-            stroke="currentColor"
-          />
-          <Jar x={78} y={FLOOR} scale={1.24} />
-          <Jar x={186} y={FLOOR} scale={1.62} />
-          <Jar x={292} y={FLOOR} scale={1.16} />
-          <Tube x={366} y={FLOOR} height={104} tilt={-10} />
-          <Tube x={390} y={FLOOR} height={124} tilt={-15} />
-          <path d={`M10 ${FLOOR}H430`} />
-        </svg>
+        {/* Made with an AI image tool. Decoration only. */}
+        <img
+          src={jars}
+          width={1256}
+          height={616}
+          alt=""
+          loading="lazy"
+          className="block h-auto w-full max-w-[560px] lg:justify-self-end"
+        />
       </div>
     </Section>
   );
