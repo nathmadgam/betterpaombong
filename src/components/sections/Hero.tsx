@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import Shoreline from '../art/Shoreline';
+import RiverMouth from '../art/RiverMouth';
 import PageFinder from '../home/PageFinder';
 import Container from '../ui/Container';
 
@@ -66,7 +66,7 @@ export default function Hero() {
           </ul>
         </nav>
       </Container>
-      <Shoreline className="mt-8 aspect-[1600/260] min-h-[150px] md:mt-10" />
+      <RiverMouth className="h-[260px] object-[24%_100%] md:h-auto" />
     </section>
   );
 }

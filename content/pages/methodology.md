@@ -21,7 +21,7 @@ We do not publish tips that we cannot trace to a public source.
 - **Disagreements are shown.** When two sources differ, we give both. For example, the 2020 census counted 55,696 people in Paombong, and the barangays' own survey a year later counted 71,419.
 - **Gaps are named.** When we cannot find something, we say so instead of guessing.
 
-Some pages, including this one, were drafted with the help of an AI tool from the sources linked on them. Check the source before you rely on a detail that matters.
+Some pages, including this one, were drafted with the help of an AI tool from the sources linked on them. Check the source before you rely on a detail that matters. The picture at the top of the home page was also made with an AI tool. It shows no real place.
 
 ## How current it is
 

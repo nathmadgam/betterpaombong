@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- New header, menus, footer and home page, with drawings of Paombong's nipa swamps, vinegar jars and the bay
+- New header, menus, footer and home page, with a painted river mouth on the home page (`src/assets/river-mouth-*.webp`, made with an AI image tool) and line drawings of nipa and vinegar jars
 - `/services` and `/government` have their own page headings, and `/government` lists its pages right away
 - The Mayor and Vice Mayor page is no longer titled "Executive", and its side menu lists all four of its sections
 - The Sangguniang Bayan page has the same header as every other page
